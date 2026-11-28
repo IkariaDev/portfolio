@@ -4,7 +4,7 @@
 
 ## Kurzprofil
 - **Name:** Ilias Kapusta (Alias: IkariaDev)
-- **Standort:** Kirchstetten / Niederösterreich, Österreich
+- **Standort:** Niederösterreich, Österreich
 - **Rolle:** Schüler (NAWI-Oberstufe), Web- & App-Entwickler, Server-Administrator, Content Creator
 - **Website:** https://ilias.ikaria.dev/
 - **Kontakt:** contact@ikaria.dev
@@ -14,7 +14,6 @@
 ## Ausbildung
 - **2025 – heute:** BG/BRG St. Pölten (Josefstraße), NAWI-Zweig Oberstufe
 - **2021 – 2025:** BG/BRG St. Pölten (Josefstraße), NAWI-Zweig Unterstufe mit MINT-Schwerpunkt (Abschluss mit ausgezeichnetem Erfolg, volle Punktzahl bei der Mathematik-IKM-Testung)
-- **2017 – 2021:** Volksschule Kirchstetten (Niederösterreich)
 
 ## Ausgewählte Projekte
 - **Hosting.ikaria.dev** (https://hosting.ikaria.dev): Eigene Hosting-Plattform auf Basis von Linux-VMs, Docker-Containern und Cloudflare-Tunneln auf einem selbst aufgebauten Homeserver.

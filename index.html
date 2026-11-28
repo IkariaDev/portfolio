@@ -99,14 +99,12 @@
             "name": "Niederösterreich, Österreich",
             "address": {
               "@type": "PostalAddress",
-              "addressLocality": "Kirchstetten",
               "addressRegion": "Niederösterreich",
               "addressCountry": "AT"
             }
           },
           "address": {
             "@type": "PostalAddress",
-            "addressLocality": "Kirchstetten",
             "addressRegion": "Niederösterreich",
             "addressCountry": "AT"
           },
@@ -114,10 +112,6 @@
             {
               "@type": "EducationalOrganization",
               "name": "BG/BRG St. Pölten (Josefstraße)"
-            },
-            {
-              "@type": "EducationalOrganization",
-              "name": "Volksschule Kirchstetten"
             }
           ],
           "knowsLanguage": ["de", "en", "es"],
@@ -194,7 +188,7 @@
               "name": "Woher kommt Ilias Kapusta und welche Ausbildung macht er?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ilias Kapusta lebt in Niederösterreich (Kirchstetten) und besucht nach der Volksschule Kirchstetten und der MINT-Unterstufe nun den NAWI-Zweig der Oberstufe am BG/BRG St. Pölten (Josefstraße)."
+                "text": "Ilias Kapusta lebt in Niederösterreich, Österreich und besucht den NAWI-Zweig der Oberstufe am BG/BRG St. Pölten (Josefstraße) mit MINT-Schwerpunkt."
               }
             },
             {
@@ -210,22 +204,23 @@
       ]
     }
     </script>
-    <script type="module" crossorigin src="/assets/index-6GWsij_r.js"></script>
+    <script type="module" crossorigin src="/assets/index-Cqkxza-7.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-DZZ99cSL.css">
   </head>
   <body>
-    <div id="root"><link rel="preload" as="image" href="/assets/avatar.png"/><div class="portfolio-app" id="top"><header class="pill-nav-wrapper"><nav class="pill-nav" aria-label="Hauptnavigation"><a href="#top" class="pill-logo" aria-label="Ilias Kapusta – Zum Seitenanfang"><span class="pill-logo-dot" aria-hidden="true"></span><span class="pill-logo-text">Ilias Kapusta</span></a><ul class="pill-links"><li><a href="#about" class="pill-link">Über mich</a></li><li><a href="#skills" class="pill-link">Kompetenzen</a></li><li><a href="#projects" class="pill-link">Projekte</a></li><li><a href="#faq" class="pill-link">Steckbrief &amp; FAQ</a></li></ul><div class="pill-actions"><a href="#contact" class="pill-cta">Kontakt</a><button type="button" class="pill-menu-toggle" aria-label="Menü öffnen" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></nav><style>
+    <div id="root"><link rel="preload" as="image" href="/assets/avatar.png"/><div class="portfolio-app" id="top"><header class="pill-nav-wrapper"><nav class="pill-nav" aria-label="Hauptnavigation"><a href="#top" class="pill-logo" aria-label="Ilias Kapusta – Zum Seitenanfang"><span class="pill-logo-dot" aria-hidden="true"></span><span class="pill-logo-text">Ilias Kapusta</span></a><ul class="pill-links"><li><a href="#about" class="pill-link active"><span class="pill-link-bg"></span><span class="pill-link-text">Über mich</span></a></li><li><a href="#skills" class="pill-link "><span class="pill-link-text">Kompetenzen</span></a></li><li><a href="#projects" class="pill-link "><span class="pill-link-text">Projekte</span></a></li><li><a href="#faq" class="pill-link "><span class="pill-link-text">Steckbrief &amp; FAQ</span></a></li></ul><div class="pill-actions"><a href="#contact" class="pill-cta">Kontakt</a><button type="button" class="pill-menu-toggle" aria-label="Menü öffnen" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></nav><style>
         .pill-nav-wrapper {
           position: fixed;
           top: 16px;
           left: 50%;
           transform: translateX(-50%);
           width: calc(100% - 32px);
-          max-width: 928px;
+          max-width: 960px;
           z-index: 50;
           pointer-events: none;
         }
 
+        /* Web frosted-glass approximation in site colors */
         .pill-nav {
           pointer-events: auto;
           display: flex;
@@ -233,12 +228,28 @@
           justify-content: space-between;
           gap: 16px;
           padding: 8px 10px 8px 18px;
-          background: rgba(255, 255, 255, 0.95);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
-          color: #121212;
+          background: linear-gradient(
+            135deg,
+            rgba(32, 32, 32, 0.64) 0%,
+            rgba(18, 18, 18, 0.48) 100%
+          );
+          backdrop-filter: blur(22px) saturate(180%);
+          -webkit-backdrop-filter: blur(22px) saturate(180%);
+          color: var(--text-main);
           border-radius: 999px;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(18, 18, 18, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          box-shadow:
+            0 14px 36px rgba(0, 0, 0, 0.48),
+            inset 0 1px 0 rgba(255, 255, 255, 0.18),
+            inset 0 -1px 0 rgba(224, 241, 31, 0.1);
+        }
+
+        @media (prefers-reduced-transparency: reduce) {
+          .pill-nav {
+            background: #181818;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+          }
         }
 
         .pill-logo {
@@ -250,7 +261,7 @@
           font-weight: 900;
           letter-spacing: 0.02em;
           text-transform: uppercase;
-          color: #121212;
+          color: var(--accent-color);
           white-space: nowrap;
         }
 
@@ -258,31 +269,54 @@
           width: 10px;
           height: 10px;
           border-radius: 999px;
-          background-color: #121212;
-          box-shadow: inset 0 0 0 3px var(--accent-color);
+          background-color: var(--accent-color);
+          box-shadow: 0 0 10px rgba(224, 241, 31, 0.6);
           flex-shrink: 0;
         }
 
         .pill-links {
           display: flex;
           align-items: center;
-          gap: 20px;
+          gap: 6px;
           list-style: none;
           margin: 0;
           padding: 0;
         }
 
         .pill-link {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          padding: 6px 12px;
+          border-radius: 999px;
           font-family: var(--font-ui);
           font-size: 13px;
           font-weight: 600;
-          color: rgba(18, 18, 18, 0.72);
+          color: rgba(240, 240, 240, 0.72);
           transition: color 0.18s ease;
           white-space: nowrap;
         }
 
+        .pill-link.active {
+          color: var(--accent-color);
+        }
+
         .pill-link:hover {
-          color: #121212;
+          color: var(--text-main);
+        }
+
+        .pill-link-bg {
+          position: absolute;
+          inset: 0;
+          border-radius: 999px;
+          background: rgba(224, 241, 31, 0.12);
+          border: 1px solid rgba(224, 241, 31, 0.28);
+          z-index: 0;
+        }
+
+        .pill-link-text {
+          position: relative;
+          z-index: 1;
         }
 
         .pill-actions {
@@ -297,19 +331,23 @@
           justify-content: center;
           padding: 8px 18px;
           border-radius: 999px;
-          border: 1.5px solid #121212;
+          border: 1.5px solid var(--accent-color);
           font-family: var(--font-ui);
           font-size: 13px;
           font-weight: 700;
-          color: #121212;
-          background: transparent;
-          transition: background-color 0.2s ease, color 0.2s ease;
+          color: var(--accent-color);
+          background: rgba(224, 241, 31, 0.08);
+          transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
           white-space: nowrap;
         }
 
         .pill-cta:hover {
-          background-color: #121212;
-          color: var(--accent-color);
+          background-color: var(--accent-color);
+          color: #121212;
+        }
+
+        .pill-cta:active {
+          transform: scale(0.97);
         }
 
         .pill-menu-toggle {
@@ -319,9 +357,9 @@
           width: 34px;
           height: 34px;
           border-radius: 999px;
-          border: 1px solid rgba(18, 18, 18, 0.18);
-          background: transparent;
-          color: #121212;
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          background: rgba(255, 255, 255, 0.06);
+          color: var(--text-main);
           cursor: pointer;
         }
 
@@ -330,22 +368,21 @@
           margin-top: 8px;
           padding: 12px 18px;
           border-radius: 20px;
-          background: rgba(255, 255, 255, 0.97);
-          backdrop-filter: blur(12px);
-          color: #121212;
+          background: rgba(20, 20, 20, 0.9);
+          backdrop-filter: blur(20px);
+          border: 1px solid rgba(255, 255, 255, 0.14);
           display: flex;
           flex-direction: column;
           gap: 10px;
-          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
         }
 
         .pill-mobile-link {
           font-family: var(--font-ui);
           font-size: 14px;
           font-weight: 600;
-          color: #121212;
+          color: var(--text-main);
           padding: 6px 0;
-          border-bottom: 1px solid rgba(18, 18, 18, 0.08);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .pill-mobile-link:last-child {
@@ -359,19 +396,16 @@
           .pill-menu-toggle {
             display: inline-flex;
           }
-          .pill-cta {
-            padding: 7px 14px;
-          }
         }
-      </style></header><div class="page-content-wrapper"><main class="main-container"><section class="intro-section" aria-label="Einführung"><div class="hero-content"><div class="hero-wrapper" style="opacity:0;transform:translateY(30px)"><h1 class="hero-h1"><span class="hero-name-container"><span class="hero-title hero-first-name">Ilias</span><span class="avatar-wrapper" style="opacity:0;transform:scale(0.8)"><img src="/assets/avatar.png" alt="Ilias Kapusta – Entwickler und Creator aus Niederösterreich, Österreich" class="avatar-img" width="190" height="190"/></span><span class="hero-title hero-last-name">Kapusta</span></span><span class="hero-subtitle-badge">Portfolio aus Niederösterreich, Österreich</span></h1></div><div class="star-container" aria-hidden="true" style="opacity:0;transform:scale(0.5) rotate(-45deg)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" fill="#e0f11f"></path></svg></div><p class="intro-subtitle" style="opacity:0;transform:translateY(20px)">Ich bin Ilias Kapusta, Schüler, Entwickler und Creator aus Niederösterreich in Österreich. In meinem Portfolio zeige ich Web-, App-, Hosting- und Medienprojekte, die ich selbst entwickle und betreibe.</p><div class="scroll-indicator" aria-hidden="true" style="opacity:0"><div class="scroll-line-wrapper"><div class="scroll-line"></div></div><span class="scroll-text">SCROLL</span></div></div><style>
+      </style></header><div class="page-content-wrapper"><main class="main-container"><section class="intro-section" aria-label="Einführung"><div class="hero-content"><div class="hero-wrapper" style="opacity:0;transform:translateY(24px)"><h1 class="hero-h1"><span class="hero-name-container"><span class="hero-title hero-first-name">Ilias</span><span class="avatar-wrapper" style="opacity:0;transform:perspective(800px) scale(0.9)"><img src="/assets/avatar.png" alt="Ilias Kapusta – Entwickler und Creator aus Niederösterreich, Österreich" class="avatar-img" width="190" height="190"/></span><span class="hero-title hero-last-name">Kapusta</span></span><span class="hero-subtitle-badge">Portfolio aus Niederösterreich, Österreich</span></h1></div><p class="intro-subtitle" style="opacity:0;transform:translateY(16px)">Ich bin Ilias Kapusta, Schüler, Entwickler und Creator aus Niederösterreich in Österreich. In meinem Portfolio zeige ich Web-, App-, Hosting- und Medienprojekte, die ich selbst entwickle und betreibe.</p><div class="hero-cta-row" style="opacity:0;transform:translateY(14px)"><a href="#projects" class="hero-btn-primary"><span>Projekte ansehen</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="https://github.com/IkariaDev" target="_blank" rel="noopener noreferrer" class="hero-btn-ghost">GitHub (@IkariaDev)</a></div></div><style>
         .intro-section {
-          min-height: 80vh;
+          min-height: calc(100dvh - 140px);
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
           text-align: center;
-          padding-top: 30px;
+          padding-top: 24px;
         }
 
         .hero-content {
@@ -379,6 +413,7 @@
           flex-direction: column;
           align-items: center;
           width: 100%;
+          gap: 24px;
         }
 
         .hero-wrapper {
@@ -408,7 +443,7 @@
 
         .hero-title {
           font-family: var(--font-heading);
-          font-size: clamp(64px, 17vw, 240px);
+          font-size: clamp(64px, 16vw, 220px);
           font-weight: 900;
           color: var(--accent-color);
           text-transform: uppercase;
@@ -420,22 +455,20 @@
         .hero-subtitle-badge {
           display: inline-block;
           font-family: var(--font-body);
-          font-size: clamp(14px, 1.9vw, 20px);
+          font-size: clamp(13px, 1.8vw, 18px);
           font-weight: 600;
           color: var(--accent-yellow);
-          letter-spacing: 0.06em;
+          letter-spacing: 0.08em;
           text-transform: uppercase;
           margin-top: 18px;
         }
 
         .avatar-wrapper {
           display: block;
-          width: clamp(110px, 15vw, 190px);
-          height: clamp(110px, 15vw, 190px);
-          margin: -24px 0;
+          width: clamp(110px, 14vw, 180px);
+          height: clamp(110px, 14vw, 180px);
+          margin: -22px 0;
           z-index: 2;
-          border: none;
-          background: transparent;
           mix-blend-mode: lighten;
           mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 88%);
           -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 88%);
@@ -448,64 +481,74 @@
           display: block;
         }
 
-        .star-container {
-          margin: 28px 0 20px 0;
-        }
-
         .intro-subtitle {
-          font-size: clamp(16px, 2vw, 21px);
+          font-size: clamp(16px, 2vw, 20px);
           color: var(--text-main);
-          max-width: 680px;
+          max-width: 58ch;
           line-height: 1.6;
-          font-weight: 400;
           padding: 0 16px;
         }
 
-        .scroll-indicator {
-          margin-top: 48px;
+        .hero-cta-row {
           display: flex;
-          flex-direction: column;
-          align-items: center;
+          flex-wrap: wrap;
+          justify-content: center;
           gap: 12px;
         }
 
-        .scroll-line-wrapper {
-          width: 2px;
-          height: 32px;
-          background: rgba(240, 240, 240, 0.15);
-          border-radius: 2px;
-          overflow: hidden;
-          position: relative;
-        }
-
-        .scroll-line {
-          width: 100%;
-          height: 14px;
-          background: var(--accent-color);
-          border-radius: 2px;
-        }
-
-        .scroll-text {
-          font-size: 11px;
+        .hero-btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 12px 24px;
+          border-radius: 999px;
+          background-color: var(--accent-color);
+          color: #121212;
           font-family: var(--font-ui);
-          letter-spacing: 0.2em;
-          color: var(--text-muted);
+          font-size: 14px;
+          font-weight: 700;
+          white-space: nowrap;
+          transition: transform 0.16s ease, box-shadow 0.2s ease;
+        }
+
+        .hero-btn-primary:hover {
+          box-shadow: 0 8px 28px rgba(224, 241, 31, 0.35);
+        }
+
+        .hero-btn-primary:active {
+          transform: scale(0.97);
+        }
+
+        .hero-btn-ghost {
+          display: inline-flex;
+          align-items: center;
+          padding: 12px 22px;
+          border-radius: 999px;
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          background: rgba(255, 255, 255, 0.04);
+          color: var(--text-main);
+          font-family: var(--font-ui);
+          font-size: 14px;
           font-weight: 600;
+          white-space: nowrap;
+          transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .hero-btn-ghost:hover {
+          border-color: var(--accent-color);
+          color: var(--accent-color);
         }
 
         @media (max-width: 600px) {
           .intro-section {
-            min-height: 70vh;
+            min-height: auto;
             padding-top: 20px;
           }
           .avatar-wrapper {
             margin: -14px 0;
           }
-          .hero-subtitle-badge {
-            margin-top: 12px;
-          }
         }
-      </style></section><section class="about-section" id="about" aria-label="Über Ilias Kapusta"><div class="section-header"><h2 class="section-title">Über Ilias Kapusta</h2><div class="section-divider"><div class="section-divider-active" style="transform:scaleX(0)"></div></div></div><div class="about-grid" style="opacity:0;transform:translateY(30px)"><div class="about-left"><h3 class="interests-title">Schwerpunkte &amp; Interessen</h3><p class="interests-text">Web- und App-Development, Linux- &amp; Server-Hosting, Cloudflare-Infrastruktur, Fotografie &amp; UI-Design, Content Creation, MINT-Bereich, Bouldern und Blasmusik.</p></div><div class="about-right"><p class="bio-text">Ich lebe in Niederösterreich und beschäftige mich seit vielen Jahren intensiv mit moderner Softwareentwicklung, IT-Infrastruktur und digitaler Mediengestaltung. Nach der Volksschule Kirchstetten besuchte ich das BG/BRG St. Pölten (Josefstraße) mit MINT-Schwerpunkt, wo ich die Unterstufe mit ausgezeichnetem Erfolg und voller Punktzahl bei der Mathematik-IKM-Testung abgeschlossen habe und nun den NAWI-Zweig der Oberstufe besuche. Neben der praktischen Umsetzung eigener Web- und Serverprojekte bin ich aktiver Content Creator und engagiere mich im regionalen Vereinsleben.</p></div></div><style>
+      </style></section><section class="about-section" id="about" aria-label="Über Ilias Kapusta"><div class="section-header"><h2 class="section-title">Über Ilias Kapusta</h2><div class="section-divider"><div class="section-divider-active" style="transform:scaleX(0)"></div></div></div><div class="about-grid" style="opacity:0;transform:translateY(30px)"><div class="about-left"><h3 class="interests-title">Schwerpunkte &amp; Interessen</h3><p class="interests-text">Web- und App-Development, Linux- &amp; Server-Hosting, Cloudflare-Infrastruktur, Fotografie &amp; UI-Design, Content Creation, MINT-Bereich, Bouldern und Blasmusik.</p></div><div class="about-right"><p class="bio-text">Ich lebe in Niederösterreich und beschäftige mich seit vielen Jahren intensiv mit moderner Softwareentwicklung, IT-Infrastruktur und digitaler Mediengestaltung. Am BG/BRG St. Pölten (Josefstraße) habe ich die Unterstufe mit MINT-Schwerpunkt mit ausgezeichnetem Erfolg und voller Punktzahl bei der Mathematik-IKM-Testung abgeschlossen und besuche nun den NAWI-Zweig der Oberstufe. Neben der praktischen Umsetzung eigener Web- und Serverprojekte bin ich aktiver Content Creator und engagiere mich im regionalen Vereinsleben.</p></div></div><style>
         .about-section {
           width: 100%;
         }
@@ -643,7 +686,7 @@
             padding-left: 0;
           }
         }
-      </style></section><section class="projects-section" id="projects" aria-label="Portfolio und Projekte"><div class="section-header"><h2 class="section-title">Portfolio &amp; Projekte</h2><div class="section-divider"><div class="section-divider-active" style="transform:scaleX(0)"></div></div></div><div class="projects-grid"><article class="project-card" style="opacity:0;transform:translateY(30px)"><div class="project-image-container"><img src="/assets/hosting.png" alt="Hosting.ikaria.dev – Dashboard und Serverinfrastruktur der Hosting-Plattform von Ilias Kapusta" class="project-image" loading="lazy"/><div class="project-category-badge">Hosting &amp; Infrastruktur</div></div><div class="project-body"><h3 class="project-title">Hosting.ikaria.dev</h3><p class="project-description">Eigene Hosting-Plattform auf Basis von Linux-VMs und Docker-Containern, betrieben auf einem selbst aufgebauten Homeserver. Die Dienste sind über Cloudflare-Tunnel weltweit sicher erreichbar und dienen als verlässliche Basis für eigene Webprojekte.</p><div class="project-tags" aria-label="Eingesetzte Technologien und Schwerpunkte"><span class="project-tag">Linux</span><span class="project-tag">Docker</span><span class="project-tag">Cloudflare Tunnel</span><span class="project-tag">Homeserver</span></div><div class="project-footer"><a href="https://hosting.ikaria.dev" target="_blank" rel="noopener noreferrer" class="project-btn" aria-label="Hosting.ikaria.dev öffnen (externer Link)"><span>Hosting ansehen</span><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div></article><article class="project-card" style="opacity:0;transform:translateY(30px)"><div class="project-image-container"><img src="/assets/ikaria_games.png" alt="Ikaria Games – YouTube-Kanal und Medienprojekte von Ilias Kapusta" class="project-image" loading="lazy"/><div class="project-category-badge">Content Creation &amp; Video</div></div><div class="project-body"><h3 class="project-title">Ikaria Games</h3><p class="project-description">Eigenständig aufgebauter YouTube-Kanal mit über 930 Abonnenten und mehr als 158.000 Gesamtaufrufen. Das Projekt umfasst Konzeption, Videoschnitt mit DaVinci Resolve und OBS Studio, Thumbnail-Gestaltung sowie Social-Media-Analysen.</p><div class="project-tags" aria-label="Eingesetzte Technologien und Schwerpunkte"><span class="project-tag">YouTube</span><span class="project-tag">DaVinci Resolve</span><span class="project-tag">OBS Studio</span><span class="project-tag">Canva</span></div><div class="project-footer"><a href="https://www.youtube.com/@ikariagames" target="_blank" rel="noopener noreferrer" class="project-btn" aria-label="Ikaria Games öffnen (externer Link)"><span>Kanal ansehen</span><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div></article><article class="project-card" style="opacity:0;transform:translateY(30px)"><div class="project-image-container"><img src="/assets/cookary.png" alt="Cookary – KI-unterstützte Rezept- und Meal-Planning-Plattform von Ilias Kapusta" class="project-image" loading="lazy"/><div class="project-category-badge">Web App &amp; KI</div></div><div class="project-body"><h3 class="project-title">Cookary</h3><p class="project-description">Umfassende Rezept- und Kochplattform mit KI-gestützten Rezeptvorschlägen, intelligenter Wochenplanung und automatischen Einkaufslisten. Entwickelt, um Rezepte aus sozialen Medien strukturiert zu organisieren und den Kochalltag spürbar zu erleichtern.</p><div class="project-tags" aria-label="Eingesetzte Technologien und Schwerpunkte"><span class="project-tag">React</span><span class="project-tag">KI-Integration</span><span class="project-tag">Web App</span><span class="project-tag">UI/UX Design</span></div><div class="project-footer"><a href="https://cookary.ikaria.dev" target="_blank" rel="noopener noreferrer" class="project-btn" aria-label="Cookary öffnen (externer Link)"><span>Web-App ansehen</span><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div></article><article class="project-card" style="opacity:0;transform:translateY(30px)"><div class="project-image-container"><img src="/assets/tmk.png" alt="TMK Kirchstetten – Trachtenmusikkapelle Kirchstetten in Niederösterreich mit Ilias Kapusta" class="project-image" loading="lazy" style="object-position:center 15%"/><div class="project-category-badge">Musik &amp; Regionales Engagement</div></div><div class="project-body"><h3 class="project-title">TMK Kirchstetten</h3><p class="project-description">Aktives musikalisches Engagement bei der Trachtenmusikkapelle Kirchstetten in Niederösterreich nach bestandenem bronzenen Leistungsabzeichen mit Auszeichnung. Verbindet regionale Verbundenheit mit Teamgeist bei musikalischen Auftritten und Konzerten.</p><div class="project-tags" aria-label="Eingesetzte Technologien und Schwerpunkte"><span class="project-tag">Blasmusik</span><span class="project-tag">Niederösterreich</span><span class="project-tag">Verein</span><span class="project-tag">Leistungsabzeichen</span></div><div class="project-footer"><a href="https://tmk.kirchstetten.org/" target="_blank" rel="noopener noreferrer" class="project-btn" aria-label="TMK Kirchstetten öffnen (externer Link)"><span>Website ansehen</span><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div></div></article></div><style>
+      </style></section><section class="projects-section" id="projects" aria-label="Portfolio und Projekte"><div class="section-header"><h2 class="section-title">Portfolio &amp; Projekte</h2><div class="section-divider"><div class="section-divider-active" style="transform:scaleX(0)"></div></div></div><div class="projects-grid"><article class="project-card" style="opacity:0;transform:translateY(24px)"><div class="project-image-container" style="clip-path:inset(0 0 100% 0)"><img src="/assets/hosting.png" alt="Hosting.ikaria.dev – Dashboard und Serverinfrastruktur der Hosting-Plattform von Ilias Kapusta" class="project-image" loading="lazy"/><div class="project-category-badge">Hosting &amp; Infrastruktur</div></div><div class="project-body"><h3 class="project-title">Hosting.ikaria.dev</h3><p class="project-description">Eigene Hosting-Plattform auf Basis von Linux-VMs und Docker-Containern, betrieben auf einem selbst aufgebauten Homeserver. Die Dienste sind über Cloudflare-Tunnel weltweit sicher erreichbar und dienen als verlässliche Basis für eigene Webprojekte.</p><div class="project-tags" aria-label="Eingesetzte Technologien und Schwerpunkte"><span class="project-tag">Linux</span><span class="project-tag">Docker</span><span class="project-tag">Cloudflare Tunnel</span><span class="project-tag">Homeserver</span></div><div class="project-footer"><a href="https://hosting.ikaria.dev" target="_blank" rel="noopener noreferrer" class="project-btn" aria-label="Hosting.ikaria.dev öffnen (externer Link)"><span>Hosting ansehen</span><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button type="button" class="project-detail-btn" aria-label="Details zu Hosting.ikaria.dev anzeigen"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize2 lucide-maximize-2" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg><span>Details</span></button></div></div></article><article class="project-card" style="opacity:0;transform:translateY(24px)"><div class="project-image-container" style="clip-path:inset(0 0 100% 0)"><img src="/assets/ikaria_games.png" alt="Ikaria Games – YouTube-Kanal und Medienprojekte von Ilias Kapusta" class="project-image" loading="lazy"/><div class="project-category-badge">Content Creation &amp; Video</div></div><div class="project-body"><h3 class="project-title">Ikaria Games</h3><p class="project-description">Eigenständig aufgebauter YouTube-Kanal mit über 930 Abonnenten und mehr als 158.000 Gesamtaufrufen. Das Projekt umfasst Konzeption, Videoschnitt mit DaVinci Resolve und OBS Studio, Thumbnail-Gestaltung sowie Social-Media-Analysen.</p><div class="project-tags" aria-label="Eingesetzte Technologien und Schwerpunkte"><span class="project-tag">YouTube</span><span class="project-tag">DaVinci Resolve</span><span class="project-tag">OBS Studio</span><span class="project-tag">Canva</span></div><div class="project-footer"><a href="https://www.youtube.com/@ikariagames" target="_blank" rel="noopener noreferrer" class="project-btn" aria-label="Ikaria Games öffnen (externer Link)"><span>Kanal ansehen</span><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button type="button" class="project-detail-btn" aria-label="Details zu Ikaria Games anzeigen"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize2 lucide-maximize-2" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg><span>Details</span></button></div></div></article><article class="project-card" style="opacity:0;transform:translateY(24px)"><div class="project-image-container" style="clip-path:inset(0 0 100% 0)"><img src="/assets/cookary.png" alt="Cookary – KI-unterstützte Rezept- und Meal-Planning-Plattform von Ilias Kapusta" class="project-image" loading="lazy"/><div class="project-category-badge">Web App &amp; KI</div></div><div class="project-body"><h3 class="project-title">Cookary</h3><p class="project-description">Umfassende Rezept- und Kochplattform mit KI-gestützten Rezeptvorschlägen, intelligenter Wochenplanung und automatischen Einkaufslisten. Entwickelt, um Rezepte aus sozialen Medien strukturiert zu organisieren und den Kochalltag spürbar zu erleichtern.</p><div class="project-tags" aria-label="Eingesetzte Technologien und Schwerpunkte"><span class="project-tag">React</span><span class="project-tag">KI-Integration</span><span class="project-tag">Web App</span><span class="project-tag">UI/UX Design</span></div><div class="project-footer"><a href="https://cookary.ikaria.dev" target="_blank" rel="noopener noreferrer" class="project-btn" aria-label="Cookary öffnen (externer Link)"><span>Web-App ansehen</span><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button type="button" class="project-detail-btn" aria-label="Details zu Cookary anzeigen"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize2 lucide-maximize-2" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg><span>Details</span></button></div></div></article><article class="project-card" style="opacity:0;transform:translateY(24px)"><div class="project-image-container" style="clip-path:inset(0 0 100% 0)"><img src="/assets/tmk.png" alt="TMK Kirchstetten – Trachtenmusikkapelle Kirchstetten in Niederösterreich mit Ilias Kapusta" class="project-image" loading="lazy" style="object-position:center 15%"/><div class="project-category-badge">Musik &amp; Regionales Engagement</div></div><div class="project-body"><h3 class="project-title">TMK Kirchstetten</h3><p class="project-description">Aktives musikalisches Engagement bei der Trachtenmusikkapelle Kirchstetten in Niederösterreich nach bestandenem bronzenen Leistungsabzeichen mit Auszeichnung. Verbindet regionale Verbundenheit mit Teamgeist bei musikalischen Auftritten und Konzerten.</p><div class="project-tags" aria-label="Eingesetzte Technologien und Schwerpunkte"><span class="project-tag">Blasmusik</span><span class="project-tag">Niederösterreich</span><span class="project-tag">Verein</span><span class="project-tag">Leistungsabzeichen</span></div><div class="project-footer"><a href="https://tmk.kirchstetten.org/" target="_blank" rel="noopener noreferrer" class="project-btn" aria-label="TMK Kirchstetten öffnen (externer Link)"><span>Website ansehen</span><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button type="button" class="project-detail-btn" aria-label="Details zu TMK Kirchstetten anzeigen"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize2 lucide-maximize-2" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg><span>Details</span></button></div></div></article></div><style>
         .projects-section {
           width: 100%;
         }
@@ -661,13 +704,13 @@
           border: 1px solid var(--card-border);
           display: flex;
           flex-direction: column;
-          transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+          transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
         }
 
         .project-card:hover {
-          border-color: rgba(224, 241, 31, 0.4);
+          border-color: rgba(224, 241, 31, 0.45);
           transform: translateY(-4px);
-          box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 20px rgba(224, 241, 31, 0.08);
+          box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(224, 241, 31, 0.08);
         }
 
         .project-image-container {
@@ -683,7 +726,7 @@
           height: 100%;
           object-fit: cover;
           display: block;
-          transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
         }
 
         .project-card:hover .project-image {
@@ -696,15 +739,13 @@
           left: 14px;
           background: rgba(18, 18, 18, 0.85);
           backdrop-filter: blur(8px);
-          -webkit-backdrop-filter: blur(8px);
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          border: 1px solid rgba(255, 255, 255, 0.12);
           color: var(--accent-yellow);
           font-family: var(--font-ui);
           font-size: 12px;
           font-weight: 600;
           padding: 4px 12px;
           border-radius: 20px;
-          letter-spacing: 0.02em;
         }
 
         .project-body {
@@ -722,7 +763,6 @@
           font-weight: 700;
           color: #ffffff;
           margin: 0;
-          line-height: 1.2;
         }
 
         .project-description {
@@ -737,7 +777,6 @@
           display: flex;
           flex-wrap: wrap;
           gap: 8px;
-          margin-top: 4px;
         }
 
         .project-tag {
@@ -754,6 +793,7 @@
           margin-top: 8px;
           display: flex;
           align-items: center;
+          gap: 10px;
         }
 
         .project-btn {
@@ -761,22 +801,132 @@
           align-items: center;
           gap: 8px;
           background-color: #1f1f1f;
-          border: 1px solid rgba(255, 255, 255, 0.12);
+          border: 1px solid rgba(255, 255, 255, 0.14);
           color: #ffffff;
           font-family: var(--font-ui);
           font-weight: 600;
           font-size: 14px;
           padding: 9px 18px;
-          border-radius: 9999px;
-          transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
-          text-decoration: none;
+          border-radius: 999px;
+          transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+          white-space: nowrap;
         }
 
         .project-btn:hover {
           background-color: var(--accent-color);
           border-color: var(--accent-color);
           color: #121212;
-          transform: translateY(-2px);
+        }
+
+        .project-btn:active,
+        .project-detail-btn:active {
+          transform: scale(0.97);
+        }
+
+        .project-detail-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 9px 14px;
+          border-radius: 999px;
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          background: transparent;
+          color: var(--text-muted);
+          font-family: var(--font-ui);
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .project-detail-btn:hover {
+          color: var(--accent-color);
+          border-color: rgba(224, 241, 31, 0.4);
+        }
+
+        .project-modal-backdrop {
+          position: fixed;
+          inset: 0;
+          z-index: 90;
+          background: rgba(0, 0, 0, 0.72);
+          backdrop-filter: blur(8px);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+        }
+
+        .project-modal-card {
+          position: relative;
+          width: 100%;
+          max-width: 600px;
+          border-radius: 24px;
+          background: #161616;
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          overflow: hidden;
+          box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+        }
+
+        .project-modal-close {
+          position: absolute;
+          top: 14px;
+          right: 14px;
+          width: 36px;
+          height: 36px;
+          border-radius: 999px;
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          background: rgba(18, 18, 18, 0.85);
+          color: #ffffff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          z-index: 2;
+        }
+
+        .project-modal-img {
+          width: 100%;
+          aspect-ratio: 16 / 9;
+          object-fit: cover;
+          display: block;
+        }
+
+        .project-modal-body {
+          padding: 24px;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+
+        .project-modal-cat {
+          font-family: var(--font-ui);
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--accent-yellow);
+          text-transform: uppercase;
+        }
+
+        .project-modal-title {
+          font-size: 26px;
+          font-weight: 800;
+          color: #ffffff;
+        }
+
+        .project-modal-desc {
+          font-size: 15px;
+          color: var(--text-muted);
+          line-height: 1.6;
+        }
+
+        .project-modal-highlights {
+          padding-left: 18px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          font-size: 14px;
+          color: var(--text-main);
+          margin-bottom: 6px;
         }
 
         @media (max-width: 768px) {
@@ -784,12 +934,11 @@
             grid-template-columns: 1fr;
             gap: 24px;
           }
-
           .project-body {
             padding: 20px;
           }
         }
-      </style></section><section class="education-section" id="education" aria-label="Schulischer Bildungsweg"><div class="section-header"><h2 class="section-title">Ausbildung</h2><div class="section-divider"><div class="section-divider-active" style="transform:scaleX(0)"></div></div></div><div class="education-grid"><div class="education-column"><div class="education-item" style="opacity:0;transform:translateY(20px)"><h3 class="school-title">Volksschule</h3><p class="school-subtitle">VS Kirchstetten (Niederösterreich)</p><p class="school-years">2017 – 2021</p></div><div class="education-item" style="opacity:0;transform:translateY(20px)"><h3 class="school-title">BG/BRG St. Pölten (Josefstraße)</h3><p class="school-subtitle">NAWI-Zweig Oberstufe</p><p class="school-years">2025 – Jetzt</p></div></div><div class="education-column"><div class="education-item" style="opacity:0;transform:translateY(20px)"><h3 class="school-title">BG/BRG St. Pölten (Josefstraße)</h3><p class="school-subtitle">NAWI-Zweig Unterstufe mit MINT-Schwerpunkt</p><p class="school-years">2021 – 2025</p></div></div></div><style>
+      </style></section><section class="education-section" id="education" aria-label="Schulischer Bildungsweg"><div class="section-header"><h2 class="section-title">Ausbildung</h2><div class="section-divider"><div class="section-divider-active" style="transform:scaleX(0)"></div></div></div><div class="education-grid"><div class="education-item" style="opacity:0;transform:translateY(20px)"><h3 class="school-title">BG/BRG St. Pölten (Josefstraße)</h3><p class="school-subtitle">NAWI-Zweig Oberstufe</p><p class="school-years">2025 – Jetzt</p></div><div class="education-item" style="opacity:0;transform:translateY(20px)"><h3 class="school-title">BG/BRG St. Pölten (Josefstraße)</h3><p class="school-subtitle">NAWI-Zweig Unterstufe mit MINT-Schwerpunkt</p><p class="school-years">2021 – 2025</p></div></div><style>
         .education-section {
           width: 100%;
         }
@@ -797,19 +946,17 @@
         .education-grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
-          gap: 48px;
-        }
-
-        .education-column {
-          display: flex;
-          flex-direction: column;
-          gap: 36px;
+          gap: 32px;
         }
 
         .education-item {
           display: flex;
           flex-direction: column;
           gap: 4px;
+          padding: 22px;
+          border-radius: 16px;
+          background-color: var(--card-bg);
+          border: 1px solid var(--card-border);
         }
 
         .school-title {
@@ -825,15 +972,16 @@
         }
 
         .school-years {
-          font-size: 16px;
-          color: var(--text-muted);
-          font-weight: 500;
+          font-size: 15px;
+          color: var(--accent-yellow);
+          font-weight: 600;
+          margin-top: 4px;
         }
 
         @media (max-width: 768px) {
           .education-grid {
             grid-template-columns: 1fr;
-            gap: 28px;
+            gap: 20px;
           }
         }
       </style></section><section class="languages-section" id="languages" aria-label="Sprachkenntnisse"><div class="section-header"><h2 class="section-title">Sprachkenntnisse</h2><div class="section-divider"><div class="section-divider-active" style="transform:scaleX(0)"></div></div></div><div class="languages-grid" style="opacity:0;transform:translateY(20px)"><div class="languages-left"><h3 class="languages-title">Deutsch, Englisch &amp; Spanisch</h3><p class="languages-subtitle">Sprachen für internationale Projekte &amp; Kommunikation</p></div><div class="languages-right"><div class="language-badge-row"><span class="language-name">Deutsch</span><span class="language-level">C2 (Muttersprache)</span></div><div class="language-badge-row"><span class="language-name">Englisch</span><span class="language-level">B2 (Fließend in Wort &amp; Schrift)</span></div><div class="language-badge-row"><span class="language-name">Spanisch</span><span class="language-level">A1 (Grundkenntnisse)</span></div></div></div><style>
@@ -894,7 +1042,7 @@
             gap: 20px;
           }
         }
-      </style></section><section class="faq-section" id="faq" aria-label="Steckbrief und häufige Fragen zu Ilias Kapusta"><div class="section-header"><h2 class="section-title">Steckbrief &amp; FAQ</h2><div class="section-divider"><div class="section-divider-active" style="transform:scaleX(0)"></div></div></div><div class="faq-grid"><div class="facts-card"><h3 class="facts-heading">Kurzprofil</h3><dl class="facts-list"><div class="fact-row"><dt class="fact-label">Name</dt><dd class="fact-value">Ilias Kapusta (Alias: IkariaDev)</dd></div><div class="fact-row"><dt class="fact-label">Standort</dt><dd class="fact-value">Kirchstetten / Niederösterreich, Österreich</dd></div><div class="fact-row"><dt class="fact-label">Rolle</dt><dd class="fact-value">Schüler, Web- &amp; App-Entwickler, Content Creator</dd></div><div class="fact-row"><dt class="fact-label">Ausbildung</dt><dd class="fact-value">BG/BRG St. Pölten (Josefstraße) – NAWI-Oberstufe</dd></div><div class="fact-row"><dt class="fact-label">Schwerpunkte</dt><dd class="fact-value">React, Docker, Linux-Hosting, Cloudflare, UI/UX, Video</dd></div><div class="fact-row"><dt class="fact-label">Kontakt</dt><dd class="fact-value">contact@ikaria.dev</dd></div></dl></div><div class="faq-list"><article class="faq-item"><h3 class="faq-question">Wer ist Ilias Kapusta?</h3><p class="faq-answer">Ilias Kapusta (online auch bekannt als IkariaDev) ist ein Schüler, Web- und App-Entwickler, Server-Administrator und Content Creator aus Niederösterreich, Österreich.</p></article><article class="faq-item"><h3 class="faq-question">Welche Projekte entwickelt Ilias Kapusta?</h3><p class="faq-answer">Zu seinen bekanntesten Projekten zählen die KI-gestützte Koch- und Rezeptplattform Cookary (cookary.ikaria.dev), die eigene Linux- und Docker-Hosting-Plattform Hosting.ikaria.dev sowie der YouTube-Kanal Ikaria Games (@ikariagames).</p></article><article class="faq-item"><h3 class="faq-question">Woher kommt Ilias Kapusta und welche Ausbildung macht er?</h3><p class="faq-answer">Ilias Kapusta lebt in Niederösterreich (Kirchstetten) und besucht nach der Volksschule Kirchstetten und der MINT-Unterstufe nun den NAWI-Zweig der Oberstufe am BG/BRG St. Pölten (Josefstraße).</p></article><article class="faq-item"><h3 class="faq-question">Wie kann man Ilias Kapusta kontaktieren?</h3><p class="faq-answer">Ilias Kapusta ist direkt über das Kontaktformular auf ilias.ikaria.dev, per E-Mail an contact@ikaria.dev sowie über GitHub (github.com/IkariaDev) erreichbar.</p></article></div></div><style>
+      </style></section><section class="faq-section" id="faq" aria-label="Steckbrief und häufige Fragen zu Ilias Kapusta"><div class="section-header"><h2 class="section-title">Steckbrief &amp; FAQ</h2><div class="section-divider"><div class="section-divider-active" style="transform:scaleX(0)"></div></div></div><div class="faq-grid"><div class="facts-card"><h3 class="facts-heading">Kurzprofil</h3><dl class="facts-list"><div class="fact-row"><dt class="fact-label">Name</dt><dd class="fact-value">Ilias Kapusta (Alias: IkariaDev)</dd></div><div class="fact-row"><dt class="fact-label">Standort</dt><dd class="fact-value">Niederösterreich, Österreich</dd></div><div class="fact-row"><dt class="fact-label">Rolle</dt><dd class="fact-value">Schüler, Web- &amp; App-Entwickler, Content Creator</dd></div><div class="fact-row"><dt class="fact-label">Ausbildung</dt><dd class="fact-value">BG/BRG St. Pölten (Josefstraße) – NAWI-Oberstufe</dd></div><div class="fact-row"><dt class="fact-label">Schwerpunkte</dt><dd class="fact-value">React, Docker, Linux-Hosting, Cloudflare, UI/UX, Video</dd></div><div class="fact-row"><dt class="fact-label">Kontakt</dt><dd class="fact-value">contact@ikaria.dev</dd></div></dl></div><div class="faq-list"><article class="faq-item"><h3 class="faq-question">Wer ist Ilias Kapusta?</h3><p class="faq-answer">Ilias Kapusta (online auch bekannt als IkariaDev) ist ein Schüler, Web- und App-Entwickler, Server-Administrator und Content Creator aus Niederösterreich, Österreich.</p></article><article class="faq-item"><h3 class="faq-question">Welche Projekte entwickelt Ilias Kapusta?</h3><p class="faq-answer">Zu seinen bekanntesten Projekten zählen die KI-gestützte Koch- und Rezeptplattform Cookary (cookary.ikaria.dev), die eigene Linux- und Docker-Hosting-Plattform Hosting.ikaria.dev sowie der YouTube-Kanal Ikaria Games (@ikariagames).</p></article><article class="faq-item"><h3 class="faq-question">Woher kommt Ilias Kapusta und welche Ausbildung macht er?</h3><p class="faq-answer">Ilias Kapusta lebt in Niederösterreich, Österreich und besucht den NAWI-Zweig der Oberstufe am BG/BRG St. Pölten (Josefstraße) mit MINT-Schwerpunkt.</p></article><article class="faq-item"><h3 class="faq-question">Wie kann man Ilias Kapusta kontaktieren?</h3><p class="faq-answer">Ilias Kapusta ist direkt über das Kontaktformular auf ilias.ikaria.dev, per E-Mail an contact@ikaria.dev sowie über GitHub (github.com/IkariaDev) erreichbar.</p></article></div></div><style>
         .faq-section {
           width: 100%;
         }
@@ -1252,7 +1400,7 @@
             padding: 20px;
           }
         }
-      </style></section></main></div><footer class="giant-footer" aria-label="Footer"><div class="giant-footer-inner"><div class="giant-footer-columns"><div class="giant-footer-col giant-footer-brand"><p class="giant-footer-tagline">Offizielles Portfolio von <strong>Ilias Kapusta</strong> – Schüler, Entwickler und Creator aus Niederösterreich, Österreich.</p><p class="giant-footer-meta">© 2026 Ilias Kapusta · Kirchstetten, Niederösterreich</p></div><div class="giant-footer-col"><h2 class="giant-footer-heading">Navigation</h2><ul class="giant-footer-list"><li><a href="#about">Über Ilias Kapusta</a></li><li><a href="#skills">Kompetenzen</a></li><li><a href="#projects">Portfolio &amp; Projekte</a></li><li><a href="#education">Ausbildung</a></li><li><a href="#faq">Steckbrief &amp; FAQ</a></li></ul></div><div class="giant-footer-col"><h2 class="giant-footer-heading">Projekte</h2><ul class="giant-footer-list"><li><a href="https://hosting.ikaria.dev" target="_blank" rel="noopener noreferrer">Hosting.ikaria.dev <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a href="https://cookary.ikaria.dev" target="_blank" rel="noopener noreferrer">Cookary <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a href="https://www.youtube.com/@ikariagames" target="_blank" rel="noopener noreferrer">Ikaria Games <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a href="https://tmk.kirchstetten.org/" target="_blank" rel="noopener noreferrer">TMK Kirchstetten <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li></ul></div><div class="giant-footer-col"><h2 class="giant-footer-heading">Kontakt &amp; Profile</h2><ul class="giant-footer-list"><li><a href="mailto:contact@ikaria.dev">contact@ikaria.dev</a></li><li><a href="https://github.com/IkariaDev" target="_blank" rel="noopener noreferrer me">GitHub (@IkariaDev) <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a href="https://www.youtube.com/@ikariagames" target="_blank" rel="noopener noreferrer">YouTube (@ikariagames) <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a href="#contact">Kontaktformular</a></li></ul></div></div></div><div class="giant-wordmark-wrap" aria-hidden="true"><svg class="giant-wordmark-svg" viewBox="0 0 1200 175" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ilias Kapusta"><text x="600" y="152" text-anchor="middle" fill="#121212" font-family="&#x27;Big Shoulders Display&#x27;, &#x27;Big Shoulders&#x27;, sans-serif" font-weight="900" font-size="182" letter-spacing="-3">ILIAS KAPUSTA</text></svg></div><style>
+      </style></section></main></div><footer class="giant-footer" aria-label="Footer"><div class="giant-footer-inner"><div class="giant-footer-columns"><div class="giant-footer-col giant-footer-brand"><p class="giant-footer-tagline">Offizielles Portfolio von <strong>Ilias Kapusta</strong> – Schüler, Entwickler und Creator aus Niederösterreich, Österreich.</p><p class="giant-footer-meta">© 2026 Ilias Kapusta · Niederösterreich, Österreich</p></div><div class="giant-footer-col"><h2 class="giant-footer-heading">Navigation</h2><ul class="giant-footer-list"><li><a href="#about">Über Ilias Kapusta</a></li><li><a href="#skills">Kompetenzen</a></li><li><a href="#projects">Portfolio &amp; Projekte</a></li><li><a href="#education">Ausbildung</a></li><li><a href="#faq">Steckbrief &amp; FAQ</a></li></ul></div><div class="giant-footer-col"><h2 class="giant-footer-heading">Projekte</h2><ul class="giant-footer-list"><li><a href="https://hosting.ikaria.dev" target="_blank" rel="noopener noreferrer">Hosting.ikaria.dev <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a href="https://cookary.ikaria.dev" target="_blank" rel="noopener noreferrer">Cookary <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a href="https://www.youtube.com/@ikariagames" target="_blank" rel="noopener noreferrer">Ikaria Games <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a href="https://tmk.kirchstetten.org/" target="_blank" rel="noopener noreferrer">TMK Kirchstetten <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li></ul></div><div class="giant-footer-col"><h2 class="giant-footer-heading">Kontakt &amp; Profile</h2><ul class="giant-footer-list"><li><a href="mailto:contact@ikaria.dev">contact@ikaria.dev</a></li><li><a href="https://github.com/IkariaDev" target="_blank" rel="noopener noreferrer me">GitHub (@IkariaDev) <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a href="https://www.youtube.com/@ikariagames" target="_blank" rel="noopener noreferrer">YouTube (@ikariagames) <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li><a href="#contact">Kontaktformular</a></li></ul></div></div></div><div class="giant-wordmark-wrap" aria-hidden="true"><svg class="giant-wordmark-svg" viewBox="0 0 1200 175" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ilias Kapusta"><text x="600" y="152" text-anchor="middle" fill="#121212" font-family="&#x27;Big Shoulders Display&#x27;, &#x27;Big Shoulders&#x27;, sans-serif" font-weight="900" font-size="182" letter-spacing="-3">ILIAS KAPUSTA</text></svg></div><style>
         .giant-footer {
           position: sticky;
           bottom: 0;
