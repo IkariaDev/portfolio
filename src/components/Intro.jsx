@@ -133,7 +133,7 @@ export default function Intro() {
 
         .hero-title {
           font-family: var(--font-heading);
-          font-size: clamp(72px, 18vw, 240px);
+          font-size: clamp(92px, min(25vw, 27dvh), 280px);
           font-weight: 900;
           color: var(--accent-color);
           text-transform: uppercase;
@@ -144,9 +144,9 @@ export default function Intro() {
 
         .avatar-wrapper {
           display: block;
-          width: clamp(118px, 15vw, 190px);
-          height: clamp(118px, 15vw, 190px);
-          margin: -22px 0;
+          width: clamp(124px, min(31vw, 22dvh), 230px);
+          height: clamp(124px, min(31vw, 22dvh), 230px);
+          margin: clamp(-30px, -3.2vw, -14px) 0;
           z-index: 2;
           mix-blend-mode: lighten;
           mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 88%);
