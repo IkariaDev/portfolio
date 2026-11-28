@@ -1,6 +1,6 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { ArrowUpRight, Maximize2, X } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 
 const projects = [
@@ -8,7 +8,9 @@ const projects = [
     id: 'hosting',
     category: 'Hosting & Infrastruktur',
     title: 'Hosting.ikaria.dev',
-    description: 'Eigene Hosting-Plattform auf Basis von Linux-VMs und Docker-Containern, betrieben auf einem selbst aufgebauten Homeserver. Die Dienste sind über Cloudflare-Tunnel weltweit sicher erreichbar und dienen als verlässliche Basis für eigene Webprojekte.',
+    description:
+      'Eigene Hosting-Plattform auf Basis von Linux-VMs und Docker-Containern, betrieben auf einem selbst aufgebauten Homeserver. Die Dienste sind über Cloudflare-Tunnel weltweit sicher erreichbar und dienen als verlässliche Basis für eigene Webprojekte.',
+    highlights: ['Linux-VMs & Docker-Orchestrierung', 'Zero-Trust-Tunneling via Cloudflare', 'Eigenbetriebene Test- & Produktionsumgebung'],
     tags: ['Linux', 'Docker', 'Cloudflare Tunnel', 'Homeserver'],
     image: '/assets/hosting.png',
     link: 'https://hosting.ikaria.dev',
@@ -19,7 +21,9 @@ const projects = [
     id: 'ikaria_games',
     category: 'Content Creation & Video',
     title: 'Ikaria Games',
-    description: 'Eigenständig aufgebauter YouTube-Kanal mit über 930 Abonnenten und mehr als 158.000 Gesamtaufrufen. Das Projekt umfasst Konzeption, Videoschnitt mit DaVinci Resolve und OBS Studio, Thumbnail-Gestaltung sowie Social-Media-Analysen.',
+    description:
+      'Eigenständig aufgebauter YouTube-Kanal mit über 930 Abonnenten und mehr als 158.000 Gesamtaufrufen. Das Projekt umfasst Konzeption, Videoschnitt mit DaVinci Resolve und OBS Studio, Thumbnail-Gestaltung sowie Social-Media-Analysen.',
+    highlights: ['930+ Abonnenten & 158.000+ Views', 'Videoschnitt mit DaVinci Resolve & OBS Studio', 'Thumbnail-Design & Reichweitenanalyse'],
     tags: ['YouTube', 'DaVinci Resolve', 'OBS Studio', 'Canva'],
     image: '/assets/ikaria_games.png',
     link: 'https://www.youtube.com/@ikariagames',
@@ -30,7 +34,9 @@ const projects = [
     id: 'cookary',
     category: 'Web App & KI',
     title: 'Cookary',
-    description: 'Umfassende Rezept- und Kochplattform mit KI-gestützten Rezeptvorschlägen, intelligenter Wochenplanung und automatischen Einkaufslisten. Entwickelt, um Rezepte aus sozialen Medien strukturiert zu organisieren und den Kochalltag spürbar zu erleichtern.',
+    description:
+      'Umfassende Rezept- und Kochplattform mit KI-gestützten Rezeptvorschlägen, intelligenter Wochenplanung und automatischen Einkaufslisten. Entwickelt, um Rezepte aus sozialen Medien strukturiert zu organisieren und den Kochalltag spürbar zu erleichtern.',
+    highlights: ['KI-gestützte Rezeptvorschläge', 'Intelligente Wochenplanung & Einkaufsliste', 'Modernes UI/UX mit React'],
     tags: ['React', 'KI-Integration', 'Web App', 'UI/UX Design'],
     image: '/assets/cookary.png',
     link: 'https://cookary.ikaria.dev',
@@ -41,7 +47,9 @@ const projects = [
     id: 'tmk',
     category: 'Musik & Regionales Engagement',
     title: 'TMK Kirchstetten',
-    description: 'Aktives musikalisches Engagement bei der Trachtenmusikkapelle Kirchstetten in Niederösterreich nach bestandenem bronzenen Leistungsabzeichen mit Auszeichnung. Verbindet regionale Verbundenheit mit Teamgeist bei musikalischen Auftritten und Konzerten.',
+    description:
+      'Aktives musikalisches Engagement bei der Trachtenmusikkapelle Kirchstetten in Niederösterreich nach bestandenem bronzenen Leistungsabzeichen mit Auszeichnung. Verbindet regionale Verbundenheit mit Teamgeist bei musikalischen Auftritten und Konzerten.',
+    highlights: ['Bronzenes Leistungsabzeichen mit Auszeichnung', 'Regelmäßige Konzerte & Vereinsproben', 'Aktives Engagement in Niederösterreich'],
     tags: ['Blasmusik', 'Niederösterreich', 'Verein', 'Leistungsabzeichen'],
     image: '/assets/tmk.png',
     link: 'https://tmk.kirchstetten.org/',
@@ -52,6 +60,9 @@ const projects = [
 ];
 
 export default function Projects() {
+  const [selected, setSelected] = useState(null);
+  const reduce = useReducedMotion();
+
   return (
     <section className="projects-section" id="projects" aria-label="Portfolio und Projekte">
       <SectionHeader title="Portfolio & Projekte" />
@@ -61,12 +72,18 @@ export default function Projects() {
           <motion.article
             key={project.id}
             className="project-card"
-            initial={{ opacity: 0, y: 30 }}
+            initial={reduce ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.5, delay: idx * 0.1 }}
+            transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.23, 1, 0.32, 1] }}
           >
-            <div className="project-image-container">
+            <motion.div
+              className="project-image-container"
+              initial={reduce ? false : { clipPath: 'inset(0 0 100% 0)' }}
+              whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.7, delay: idx * 0.08, ease: [0.77, 0, 0.175, 1] }}
+            >
               <img
                 src={project.image}
                 alt={project.alt}
@@ -75,7 +92,7 @@ export default function Projects() {
                 style={project.imagePosition ? { objectPosition: project.imagePosition } : {}}
               />
               <div className="project-category-badge">{project.category}</div>
-            </div>
+            </motion.div>
 
             <div className="project-body">
               <h3 className="project-title">{project.title}</h3>
@@ -98,13 +115,86 @@ export default function Projects() {
                   aria-label={`${project.title} öffnen (externer Link)`}
                 >
                   <span>{project.buttonText}</span>
-                  <ArrowUpRight size={18} aria-hidden="true" />
+                  <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
+
+                <button
+                  type="button"
+                  className="project-detail-btn"
+                  onClick={() => setSelected(project)}
+                  aria-label={`Details zu ${project.title} anzeigen`}
+                >
+                  <Maximize2 size={15} aria-hidden="true" />
+                  <span>Details</span>
+                </button>
               </div>
             </div>
           </motion.article>
         ))}
       </div>
+
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            className="project-modal-backdrop"
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduce ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setSelected(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selected.title}
+          >
+            <motion.div
+              className="project-modal-card"
+              initial={reduce ? false : { opacity: 0, scale: 0.95, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={reduce ? undefined : { opacity: 0, scale: 0.95, y: 8 }}
+              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="project-modal-close"
+                onClick={() => setSelected(null)}
+                aria-label="Detailansicht schließen"
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+
+              <img
+                src={selected.image}
+                alt={selected.alt}
+                className="project-modal-img"
+                style={selected.imagePosition ? { objectPosition: selected.imagePosition } : {}}
+              />
+
+              <div className="project-modal-body">
+                <span className="project-modal-cat">{selected.category}</span>
+                <h3 className="project-modal-title">{selected.title}</h3>
+                <p className="project-modal-desc">{selected.description}</p>
+
+                <ul className="project-modal-highlights">
+                  {selected.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+
+                <a
+                  href={selected.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-btn"
+                >
+                  <span>{selected.buttonText}</span>
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <style>{`
         .projects-section {
@@ -124,13 +214,13 @@ export default function Projects() {
           border: 1px solid var(--card-border);
           display: flex;
           flex-direction: column;
-          transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+          transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
         }
 
         .project-card:hover {
-          border-color: rgba(224, 241, 31, 0.4);
+          border-color: rgba(224, 241, 31, 0.45);
           transform: translateY(-4px);
-          box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 20px rgba(224, 241, 31, 0.08);
+          box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(224, 241, 31, 0.08);
         }
 
         .project-image-container {
@@ -146,7 +236,7 @@ export default function Projects() {
           height: 100%;
           object-fit: cover;
           display: block;
-          transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
         }
 
         .project-card:hover .project-image {
@@ -159,15 +249,13 @@ export default function Projects() {
           left: 14px;
           background: rgba(18, 18, 18, 0.85);
           backdrop-filter: blur(8px);
-          -webkit-backdrop-filter: blur(8px);
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          border: 1px solid rgba(255, 255, 255, 0.12);
           color: var(--accent-yellow);
           font-family: var(--font-ui);
           font-size: 12px;
           font-weight: 600;
           padding: 4px 12px;
           border-radius: 20px;
-          letter-spacing: 0.02em;
         }
 
         .project-body {
@@ -185,7 +273,6 @@ export default function Projects() {
           font-weight: 700;
           color: #ffffff;
           margin: 0;
-          line-height: 1.2;
         }
 
         .project-description {
@@ -200,7 +287,6 @@ export default function Projects() {
           display: flex;
           flex-wrap: wrap;
           gap: 8px;
-          margin-top: 4px;
         }
 
         .project-tag {
@@ -217,6 +303,7 @@ export default function Projects() {
           margin-top: 8px;
           display: flex;
           align-items: center;
+          gap: 10px;
         }
 
         .project-btn {
@@ -224,22 +311,132 @@ export default function Projects() {
           align-items: center;
           gap: 8px;
           background-color: #1f1f1f;
-          border: 1px solid rgba(255, 255, 255, 0.12);
+          border: 1px solid rgba(255, 255, 255, 0.14);
           color: #ffffff;
           font-family: var(--font-ui);
           font-weight: 600;
           font-size: 14px;
           padding: 9px 18px;
-          border-radius: 9999px;
-          transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
-          text-decoration: none;
+          border-radius: 999px;
+          transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+          white-space: nowrap;
         }
 
         .project-btn:hover {
           background-color: var(--accent-color);
           border-color: var(--accent-color);
           color: #121212;
-          transform: translateY(-2px);
+        }
+
+        .project-btn:active,
+        .project-detail-btn:active {
+          transform: scale(0.97);
+        }
+
+        .project-detail-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 9px 14px;
+          border-radius: 999px;
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          background: transparent;
+          color: var(--text-muted);
+          font-family: var(--font-ui);
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .project-detail-btn:hover {
+          color: var(--accent-color);
+          border-color: rgba(224, 241, 31, 0.4);
+        }
+
+        .project-modal-backdrop {
+          position: fixed;
+          inset: 0;
+          z-index: 90;
+          background: rgba(0, 0, 0, 0.72);
+          backdrop-filter: blur(8px);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+        }
+
+        .project-modal-card {
+          position: relative;
+          width: 100%;
+          max-width: 600px;
+          border-radius: 24px;
+          background: #161616;
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          overflow: hidden;
+          box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+        }
+
+        .project-modal-close {
+          position: absolute;
+          top: 14px;
+          right: 14px;
+          width: 36px;
+          height: 36px;
+          border-radius: 999px;
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          background: rgba(18, 18, 18, 0.85);
+          color: #ffffff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          z-index: 2;
+        }
+
+        .project-modal-img {
+          width: 100%;
+          aspect-ratio: 16 / 9;
+          object-fit: cover;
+          display: block;
+        }
+
+        .project-modal-body {
+          padding: 24px;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+
+        .project-modal-cat {
+          font-family: var(--font-ui);
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--accent-yellow);
+          text-transform: uppercase;
+        }
+
+        .project-modal-title {
+          font-size: 26px;
+          font-weight: 800;
+          color: #ffffff;
+        }
+
+        .project-modal-desc {
+          font-size: 15px;
+          color: var(--text-muted);
+          line-height: 1.6;
+        }
+
+        .project-modal-highlights {
+          padding-left: 18px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          font-size: 14px;
+          color: var(--text-main);
+          margin-bottom: 6px;
         }
 
         @media (max-width: 768px) {
@@ -247,7 +444,6 @@ export default function Projects() {
             grid-template-columns: 1fr;
             gap: 24px;
           }
-
           .project-body {
             padding: 20px;
           }

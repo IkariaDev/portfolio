@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import SectionHeader from './SectionHeader';
 
 export default function About() {
@@ -23,7 +23,7 @@ export default function About() {
 
         <div className="about-right">
           <p className="bio-text">
-            Ich lebe in Niederösterreich und beschäftige mich seit vielen Jahren intensiv mit moderner Softwareentwicklung, IT-Infrastruktur und digitaler Mediengestaltung. Nach der Volksschule Kirchstetten besuchte ich das BG/BRG St. Pölten (Josefstraße) mit MINT-Schwerpunkt, wo ich die Unterstufe mit ausgezeichnetem Erfolg und voller Punktzahl bei der Mathematik-IKM-Testung abgeschlossen habe und nun den NAWI-Zweig der Oberstufe besuche. Neben der praktischen Umsetzung eigener Web- und Serverprojekte bin ich aktiver Content Creator und engagiere mich im regionalen Vereinsleben.
+            Ich lebe in Niederösterreich und beschäftige mich seit vielen Jahren intensiv mit moderner Softwareentwicklung, IT-Infrastruktur und digitaler Mediengestaltung. Am BG/BRG St. Pölten (Josefstraße) habe ich die Unterstufe mit MINT-Schwerpunkt mit ausgezeichnetem Erfolg und voller Punktzahl bei der Mathematik-IKM-Testung abgeschlossen und besuche nun den NAWI-Zweig der Oberstufe. Neben der praktischen Umsetzung eigener Web- und Serverprojekte bin ich aktiver Content Creator und engagiere mich im regionalen Vereinsleben.
           </p>
         </div>
       </motion.div>

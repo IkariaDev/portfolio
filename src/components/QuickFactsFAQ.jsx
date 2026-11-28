@@ -3,7 +3,7 @@ import SectionHeader from './SectionHeader';
 
 const quickFacts = [
   { label: 'Name', value: 'Ilias Kapusta (Alias: IkariaDev)' },
-  { label: 'Standort', value: 'Kirchstetten / Niederösterreich, Österreich' },
+  { label: 'Standort', value: 'Niederösterreich, Österreich' },
   { label: 'Rolle', value: 'Schüler, Web- & App-Entwickler, Content Creator' },
   { label: 'Ausbildung', value: 'BG/BRG St. Pölten (Josefstraße) – NAWI-Oberstufe' },
   { label: 'Schwerpunkte', value: 'React, Docker, Linux-Hosting, Cloudflare, UI/UX, Video' },
@@ -24,7 +24,7 @@ const faqs = [
   {
     question: 'Woher kommt Ilias Kapusta und welche Ausbildung macht er?',
     answer:
-      'Ilias Kapusta lebt in Niederösterreich (Kirchstetten) und besucht nach der Volksschule Kirchstetten und der MINT-Unterstufe nun den NAWI-Zweig der Oberstufe am BG/BRG St. Pölten (Josefstraße).'
+      'Ilias Kapusta lebt in Niederösterreich, Österreich und besucht den NAWI-Zweig der Oberstufe am BG/BRG St. Pölten (Josefstraße) mit MINT-Schwerpunkt.'
   },
   {
     question: 'Wie kann man Ilias Kapusta kontaktieren?',

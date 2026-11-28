@@ -11,7 +11,7 @@ export default function Footer() {
               Offizielles Portfolio von <strong>Ilias Kapusta</strong> – Schüler, Entwickler und Creator aus Niederösterreich, Österreich.
             </p>
             <p className="giant-footer-meta">
-              © 2026 Ilias Kapusta · Kirchstetten, Niederösterreich
+              © 2026 Ilias Kapusta · Niederösterreich, Österreich
             </p>
           </div>
 

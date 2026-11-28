@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView, animate } from 'framer-motion';
+import { motion, useInView, animate } from 'motion/react';
 import SectionHeader from './SectionHeader';
 
 const skillsLeft = [
