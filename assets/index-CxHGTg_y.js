@@ -243,7 +243,7 @@ Error generating stack: `+e.message+`
 
         .hero-title {
           font-family: var(--font-heading);
-          font-size: clamp(92px, min(25vw, 27dvh), 280px);
+          font-size: clamp(104px, min(28vw, 31dvh), 320px);
           font-weight: 900;
           color: var(--accent-color);
           text-transform: uppercase;
@@ -254,9 +254,9 @@ Error generating stack: `+e.message+`
 
         .avatar-wrapper {
           display: block;
-          width: clamp(124px, min(31vw, 22dvh), 230px);
-          height: clamp(124px, min(31vw, 22dvh), 230px);
-          margin: clamp(-30px, -3.2vw, -14px) 0;
+          width: clamp(140px, min(36vw, 25dvh), 260px);
+          height: clamp(140px, min(36vw, 25dvh), 260px);
+          margin: clamp(-34px, -3.5vw, -16px) 0;
           z-index: 2;
           mix-blend-mode: lighten;
           mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 88%);
