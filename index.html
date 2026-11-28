@@ -15,6 +15,10 @@
     <link rel="alternate icon" type="image/png" href="/images/favicon.png" />
     <meta name="theme-color" content="#121212" />
 
+    <!-- Identity & Profile Verification -->
+    <link rel="me" href="https://github.com/IkariaDev" />
+    <link rel="me" href="https://www.youtube.com/@ikariagames" />
+
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ilias Kapusta Portfolio" />
@@ -65,8 +69,12 @@
             "@id": "https://ilias.ikaria.dev/#website"
           },
           "inLanguage": "de-AT",
-          "description": "Portfolio und Projekte von Ilias Kapusta – Schüler, Entwickler und Creator aus Niederösterreich, Österreich.",
+          "dateModified": "2026-11-28",
+          "description": "Offizielles Portfolio und Projekte von Ilias Kapusta – Schüler, Entwickler und Creator aus Niederösterreich, Österreich.",
           "mainEntity": {
+            "@id": "https://ilias.ikaria.dev/#person"
+          },
+          "about": {
             "@id": "https://ilias.ikaria.dev/#person"
           }
         },
@@ -76,28 +84,127 @@
           "name": "Ilias Kapusta",
           "givenName": "Ilias",
           "familyName": "Kapusta",
+          "alternateName": ["IkariaDev", "Ikaria"],
           "url": "https://ilias.ikaria.dev/",
-          "image": "https://ilias.ikaria.dev/images/profile.png",
+          "image": "https://ilias.ikaria.dev/assets/avatar.png",
+          "email": "mailto:contact@ikaria.dev",
           "description": "Schüler, Entwickler und Creator aus Niederösterreich, Österreich mit Fokus auf Web-, App-, Hosting- und Medienprojekte.",
           "jobTitle": "Entwickler & Creator",
           "nationality": {
             "@type": "Country",
             "name": "Österreich"
           },
+          "homeLocation": {
+            "@type": "Place",
+            "name": "Niederösterreich, Österreich",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Kirchstetten",
+              "addressRegion": "Niederösterreich",
+              "addressCountry": "AT"
+            }
+          },
           "address": {
             "@type": "PostalAddress",
+            "addressLocality": "Kirchstetten",
             "addressRegion": "Niederösterreich",
             "addressCountry": "AT"
           },
+          "alumniOf": [
+            {
+              "@type": "EducationalOrganization",
+              "name": "BG/BRG St. Pölten (Josefstraße)"
+            },
+            {
+              "@type": "EducationalOrganization",
+              "name": "Volksschule Kirchstetten"
+            }
+          ],
+          "knowsLanguage": ["de", "en", "es"],
           "sameAs": [
             "https://github.com/IkariaDev",
-            "https://www.youtube.com/@ikariagames"
+            "https://www.youtube.com/@ikariagames",
+            "https://hosting.ikaria.dev",
+            "https://cookary.ikaria.dev"
           ],
           "knowsAbout": [
             "Web Development",
             "App Development",
+            "React & Vite",
             "Server Hosting & Docker",
+            "Linux Administration",
+            "Cloudflare Infrastructure",
             "Content Creation & Video Editing"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://ilias.ikaria.dev/#project-cookary",
+          "name": "Cookary",
+          "url": "https://cookary.ikaria.dev",
+          "applicationCategory": "LifestyleApplication",
+          "operatingSystem": "Web",
+          "description": "KI-gestützte Rezept- und Kochplattform mit intelligenter Wochenplanung und automatischen Einkaufslisten von Ilias Kapusta.",
+          "author": {
+            "@id": "https://ilias.ikaria.dev/#person"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://ilias.ikaria.dev/#project-hosting",
+          "name": "Hosting.ikaria.dev",
+          "url": "https://hosting.ikaria.dev",
+          "description": "Eigene Hosting-Plattform auf Basis von Linux-VMs, Docker-Containern und Cloudflare-Tunneln auf einem selbst aufgebauten Homeserver von Ilias Kapusta.",
+          "author": {
+            "@id": "https://ilias.ikaria.dev/#person"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://ilias.ikaria.dev/#project-ikaria-games",
+          "name": "Ikaria Games",
+          "url": "https://www.youtube.com/@ikariagames",
+          "description": "Eigenständig aufgebauter YouTube-Kanal mit über 930 Abonnenten und mehr als 158.000 Gesamtaufrufen von Ilias Kapusta.",
+          "author": {
+            "@id": "https://ilias.ikaria.dev/#person"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://ilias.ikaria.dev/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Wer ist Ilias Kapusta?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ilias Kapusta (online auch bekannt als IkariaDev) ist ein Schüler, Web- und App-Entwickler, Server-Administrator und Content Creator aus Niederösterreich, Österreich."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Welche Projekte entwickelt Ilias Kapusta?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Zu seinen bekanntesten Projekten zählen die KI-gestützte Koch- und Rezeptplattform Cookary (cookary.ikaria.dev), die eigene Linux- und Docker-Hosting-Plattform Hosting.ikaria.dev sowie der YouTube-Kanal Ikaria Games (@ikariagames)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Woher kommt Ilias Kapusta und welche Ausbildung macht er?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ilias Kapusta lebt in Niederösterreich (Kirchstetten) und besucht nach der Volksschule Kirchstetten und der MINT-Unterstufe nun den NAWI-Zweig der Oberstufe am BG/BRG St. Pölten (Josefstraße)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Wie kann man Ilias Kapusta kontaktieren?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ilias Kapusta ist direkt über das Kontaktformular auf ilias.ikaria.dev, per E-Mail an contact@ikaria.dev sowie über GitHub (github.com/IkariaDev) erreichbar."
+              }
+            }
           ]
         }
       ]
@@ -105,7 +212,7 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--ssr-outlet--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

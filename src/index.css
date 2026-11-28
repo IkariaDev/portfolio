@@ -21,6 +21,11 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
 body {
   background-color: var(--bg-color);
   color: var(--text-main);
@@ -47,6 +52,14 @@ body {
 
 .portfolio-app {
   width: 100%;
+  position: relative;
+}
+
+.page-content-wrapper {
+  position: relative;
+  z-index: 2;
+  background-color: var(--bg-color);
+  padding-top: 64px;
   padding-bottom: 120px;
 }
 

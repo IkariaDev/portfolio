@@ -45,10 +45,9 @@ const stats = [
 function AnimatedNumber({ value }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-20px' });
-  const [displayValue, setDisplayValue] = useState(0);
-
   const targetNumber = parseInt(value, 10);
   const formatSuffix = value.replace(targetNumber.toString(), '');
+  const [displayValue, setDisplayValue] = useState(targetNumber);
 
   useEffect(() => {
     if (isInView) {
@@ -65,7 +64,7 @@ function AnimatedNumber({ value }) {
 
   return (
     <span ref={ref}>
-      {isInView ? displayValue : 0}{formatSuffix}
+      {displayValue}{formatSuffix}
     </span>
   );
 }
