@@ -41,7 +41,6 @@ export default function Navbar() {
     <header className="pill-nav-wrapper">
       <nav className="pill-nav" aria-label="Hauptnavigation">
         <a href="#top" className="pill-logo" aria-label="Ilias Kapusta – Zum Seitenanfang">
-          <span className="pill-logo-dot" aria-hidden="true" />
           <span className="pill-logo-text">Ilias Kapusta</span>
         </a>
 

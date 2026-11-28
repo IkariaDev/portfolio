@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion, useMotionValue, useSpring, useReducedMotion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
 
 export default function Intro() {
   const reduce = useReducedMotion();
@@ -63,55 +62,48 @@ export default function Intro() {
 
               <span className="hero-title hero-last-name">Kapusta</span>
             </span>
-
-            <span className="hero-subtitle-badge">
-              Portfolio aus Niederösterreich, Österreich
-            </span>
           </h1>
-        </motion.div>
-
-        <motion.p
-          className="intro-subtitle"
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25 }}
-        >
-          Ich bin Ilias Kapusta, Schüler, Entwickler und Creator aus Niederösterreich in Österreich. In meinem Portfolio zeige ich Web-, App-, Hosting- und Medienprojekte, die ich selbst entwickle und betreibe.
-        </motion.p>
-
-        <motion.div
-          className="hero-cta-row"
-          initial={reduce ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.35 }}
-        >
-          <a href="#projects" className="hero-btn-primary">
-            <span>Projekte ansehen</span>
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-          <a href="https://github.com/IkariaDev" target="_blank" rel="noopener noreferrer" className="hero-btn-ghost">
-            GitHub (@IkariaDev)
-          </a>
         </motion.div>
       </div>
 
+      {/* Scroll Prompt */}
+      <motion.a
+        href="#about"
+        className="scroll-indicator"
+        aria-label="Nach unten scrollen"
+        initial={reduce ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.45 }}
+      >
+        <div className="scroll-line-wrapper" aria-hidden="true">
+          <motion.div
+            className="scroll-line"
+            animate={reduce ? undefined : { y: [0, 18, 0] }}
+            transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
+          />
+        </div>
+        <span className="scroll-text">SCROLL</span>
+      </motion.a>
+
       <style>{`
         .intro-section {
-          min-height: calc(100dvh - 140px);
+          position: relative;
+          min-height: calc(100dvh - 64px);
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
           text-align: center;
-          padding-top: 24px;
+          padding: 24px 0 72px;
         }
 
         .hero-content {
           display: flex;
           flex-direction: column;
           align-items: center;
+          justify-content: center;
           width: 100%;
-          gap: 24px;
+          flex: 1;
         }
 
         .hero-wrapper {
@@ -141,7 +133,7 @@ export default function Intro() {
 
         .hero-title {
           font-family: var(--font-heading);
-          font-size: clamp(64px, 16vw, 220px);
+          font-size: clamp(72px, 18vw, 240px);
           font-weight: 900;
           color: var(--accent-color);
           text-transform: uppercase;
@@ -150,21 +142,10 @@ export default function Intro() {
           user-select: none;
         }
 
-        .hero-subtitle-badge {
-          display: inline-block;
-          font-family: var(--font-body);
-          font-size: clamp(13px, 1.8vw, 18px);
-          font-weight: 600;
-          color: var(--accent-yellow);
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          margin-top: 18px;
-        }
-
         .avatar-wrapper {
           display: block;
-          width: clamp(110px, 14vw, 180px);
-          height: clamp(110px, 14vw, 180px);
+          width: clamp(118px, 15vw, 190px);
+          height: clamp(118px, 15vw, 190px);
           margin: -22px 0;
           z-index: 2;
           mix-blend-mode: lighten;
@@ -179,71 +160,52 @@ export default function Intro() {
           display: block;
         }
 
-        .intro-subtitle {
-          font-size: clamp(16px, 2vw, 20px);
-          color: var(--text-main);
-          max-width: 58ch;
-          line-height: 1.6;
-          padding: 0 16px;
-        }
-
-        .hero-cta-row {
+        .scroll-indicator {
+          position: absolute;
+          bottom: 24px;
+          left: 50%;
+          transform: translateX(-50%);
           display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          gap: 12px;
-        }
-
-        .hero-btn-primary {
-          display: inline-flex;
+          flex-direction: column;
           align-items: center;
-          gap: 8px;
-          padding: 12px 24px;
-          border-radius: 999px;
-          background-color: var(--accent-color);
-          color: #121212;
+          gap: 10px;
+          text-decoration: none;
+        }
+
+        .scroll-line-wrapper {
+          width: 2px;
+          height: 34px;
+          background: rgba(240, 240, 240, 0.16);
+          border-radius: 2px;
+          overflow: hidden;
+          position: relative;
+        }
+
+        .scroll-line {
+          width: 100%;
+          height: 14px;
+          background: var(--accent-color);
+          border-radius: 2px;
+        }
+
+        .scroll-text {
+          font-size: 11px;
           font-family: var(--font-ui);
-          font-size: 14px;
-          font-weight: 700;
-          white-space: nowrap;
-          transition: transform 0.16s ease, box-shadow 0.2s ease;
-        }
-
-        .hero-btn-primary:hover {
-          box-shadow: 0 8px 28px rgba(224, 241, 31, 0.35);
-        }
-
-        .hero-btn-primary:active {
-          transform: scale(0.97);
-        }
-
-        .hero-btn-ghost {
-          display: inline-flex;
-          align-items: center;
-          padding: 12px 22px;
-          border-radius: 999px;
-          border: 1px solid rgba(255, 255, 255, 0.18);
-          background: rgba(255, 255, 255, 0.04);
-          color: var(--text-main);
-          font-family: var(--font-ui);
-          font-size: 14px;
+          letter-spacing: 0.22em;
+          color: var(--text-muted);
           font-weight: 600;
-          white-space: nowrap;
-          transition: border-color 0.2s ease, color 0.2s ease;
-        }
-
-        .hero-btn-ghost:hover {
-          border-color: var(--accent-color);
-          color: var(--accent-color);
         }
 
         @media (max-width: 600px) {
           .intro-section {
-            min-height: auto;
-            padding-top: 20px;
+            min-height: calc(100dvh - 64px);
+            padding: 16px 0 64px;
           }
           .avatar-wrapper {
             margin: -14px 0;
+          }
+          .scroll-indicator {
+            bottom: 18px;
           }
         }
       `}</style>
