@@ -76,7 +76,7 @@ export default function Intro() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.25 }}
         >
-          Schüler, Entwickler und Creator aus Österreich. Web-Apps, eigene Linux-Infrastruktur und digitale Medienprojekte.
+          Ich bin Ilias Kapusta, Schüler, Entwickler und Creator aus Niederösterreich in Österreich. In meinem Portfolio zeige ich Web-, App-, Hosting- und Medienprojekte, die ich selbst entwickle und betreibe.
         </motion.p>
 
         <motion.div
