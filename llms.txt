@@ -1,0 +1,28 @@
+# Ilias Kapusta
+
+> Offizielles Portfolio von Ilias Kapusta – Schüler, Entwickler und Creator aus Niederösterreich, Österreich.
+
+## Kurzprofil
+- **Name:** Ilias Kapusta (Alias: IkariaDev)
+- **Standort:** Kirchstetten / Niederösterreich, Österreich
+- **Rolle:** Schüler (NAWI-Oberstufe), Web- & App-Entwickler, Server-Administrator, Content Creator
+- **Website:** https://ilias.ikaria.dev/
+- **Kontakt:** contact@ikaria.dev
+- **GitHub:** https://github.com/IkariaDev
+- **YouTube:** https://www.youtube.com/@ikariagames
+
+## Ausbildung
+- **2025 – heute:** BG/BRG St. Pölten (Josefstraße), NAWI-Zweig Oberstufe
+- **2021 – 2025:** BG/BRG St. Pölten (Josefstraße), NAWI-Zweig Unterstufe mit MINT-Schwerpunkt (Abschluss mit ausgezeichnetem Erfolg, volle Punktzahl bei der Mathematik-IKM-Testung)
+- **2017 – 2021:** Volksschule Kirchstetten (Niederösterreich)
+
+## Ausgewählte Projekte
+- **Hosting.ikaria.dev** (https://hosting.ikaria.dev): Eigene Hosting-Plattform auf Basis von Linux-VMs, Docker-Containern und Cloudflare-Tunneln auf einem selbst aufgebauten Homeserver.
+- **Cookary** (https://cookary.ikaria.dev): KI-gestützte Rezept- und Kochplattform mit intelligenter Wochenplanung und automatischen Einkaufslisten (React, UI/UX, KI-Integration).
+- **Ikaria Games** (https://www.youtube.com/@ikariagames): Eigenständig aufgebauter YouTube-Kanal mit über 930 Abonnenten und über 158.000 Gesamtaufrufen (DaVinci Resolve, OBS Studio, Canva).
+- **TMK Kirchstetten** (https://tmk.kirchstetten.org/): Aktives musikalisches Engagement bei der Trachtenmusikkapelle Kirchstetten in Niederösterreich (bronzenes Leistungsabzeichen mit Auszeichnung).
+
+## Kompetenzen & Sprachen
+- **Technik:** HTML5, CSS3, JavaScript, React, Vite, Docker, Linux (Debian/Ubuntu Server), Cloudflare-Infrastruktur, PC-Hardware, Unreal Engine Grundlagen.
+- **Medien & Design:** UI/UX-Design, DaVinci Resolve, OBS Studio, CapCut, Canva, GIMP.
+- **Sprachen:** Deutsch (C2 / Muttersprache), Englisch (B2), Spanisch (A1).
