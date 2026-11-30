@@ -31,3 +31,24 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
+
+      # IndexNow informiert Bing (und weitere Teilnehmer) sofort über Änderungen.
+      # Wichtig für Copilot/AI-Antworten, die auf dem Bing-Index basieren.
+      # Google nutzt IndexNow nicht — dessen Discovery läuft weiter über die Sitemap.
+      - name: Ping IndexNow
+        continue-on-error: true
+        run: |
+          sleep 30
+          curl -sS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "ilias.ikaria.dev",
+              "key": "b9f8b6e9992a67db7dbfd88d92329319",
+              "keyLocation": "https://ilias.ikaria.dev/b9f8b6e9992a67db7dbfd88d92329319.txt",
+              "urlList": [
+                "https://ilias.ikaria.dev/",
+                "https://ilias.ikaria.dev/sitemap.xml"
+              ]
+            }' \
+            -w "\nIndexNow HTTP %{http_code}\n"
+

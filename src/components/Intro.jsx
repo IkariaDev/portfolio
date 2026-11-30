@@ -51,13 +51,24 @@ export default function Intro() {
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.7, delay: 0.15 }}
               >
-                <img
-                  src="/assets/avatar.png"
-                  alt="Ilias Kapusta – Entwickler und Creator aus Niederösterreich, Österreich"
-                  className="avatar-img"
-                  width="190"
-                  height="190"
-                />
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcSet="/assets/avatar-280.webp 280w, /assets/avatar-520.webp 520w"
+                    sizes="(max-width: 600px) 36vw, 260px"
+                  />
+                  <img
+                    src="/assets/avatar-520.png"
+                    srcSet="/assets/avatar-280.png 280w, /assets/avatar-520.png 520w"
+                    sizes="(max-width: 600px) 36vw, 260px"
+                    alt="Ilias Kapusta – Entwickler und Creator aus Niederösterreich, Österreich"
+                    className="avatar-img"
+                    width="190"
+                    height="190"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                </picture>
               </motion.span>
 
               <span className="hero-title hero-last-name">Kapusta</span>
@@ -151,6 +162,12 @@ export default function Intro() {
           mix-blend-mode: lighten;
           mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 88%);
           -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 88%);
+        }
+
+        .avatar-wrapper picture {
+          display: block;
+          width: 100%;
+          height: 100%;
         }
 
         .avatar-img {

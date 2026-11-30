@@ -16,7 +16,26 @@ if (!template.includes('<!--ssr-outlet-->')) {
 }
 
 const finalHtml = template.replace('<!--ssr-outlet-->', appHtml);
-fs.writeFileSync(distIndexPath, finalHtml, 'utf-8');
+const buildDate = new Date().toISOString().slice(0, 10);
+const stampedHtml = finalHtml.replaceAll('@@BUILD_DATE@@', buildDate);
+fs.writeFileSync(distIndexPath, stampedHtml, 'utf-8');
 fs.rmSync(ssrDir, { recursive: true, force: true });
 
-console.log(`Pre-rendered dist/index.html (${appHtml.length} bytes of HTML injected)`);
+// Sitemap-Lastmod auf das Build-Datum setzen, damit Crawler echte Änderungen sehen
+const sitemapPath = path.join(rootDir, 'dist', 'sitemap.xml');
+if (fs.existsSync(sitemapPath)) {
+  const sitemap = fs.readFileSync(sitemapPath, 'utf-8');
+  fs.writeFileSync(
+    sitemapPath,
+    sitemap.replace(/<lastmod>[^<]+<\/lastmod>/g, `<lastmod>${buildDate}</lastmod>`),
+    'utf-8'
+  );
+}
+
+if (stampedHtml.includes('@@BUILD_DATE@@')) {
+  throw new Error('Placeholder @@BUILD_DATE@@ was not replaced');
+}
+
+console.log(
+  `Pre-rendered dist/index.html (${appHtml.length} bytes of HTML injected, build date ${buildDate})`
+);
