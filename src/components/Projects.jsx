@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, Maximize2, X } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 
@@ -15,6 +16,7 @@ const projects = [
     image: '/assets/hosting.png',
     link: 'https://hosting.ikaria.dev',
     buttonText: 'Hosting ansehen',
+    detail: '/projekte/hosting-ikaria-dev',
     alt: 'Hosting.ikaria.dev – Dashboard und Serverinfrastruktur der Hosting-Plattform von Ilias Kapusta'
   },
   {
@@ -41,6 +43,7 @@ const projects = [
     image: '/assets/cookary.png',
     link: 'https://cookary.ikaria.dev',
     buttonText: 'Web-App ansehen',
+    detail: '/projekte/cookary',
     alt: 'Cookary – KI-unterstützte Rezept- und Meal-Planning-Plattform von Ilias Kapusta'
   },
   {
@@ -127,6 +130,12 @@ export default function Projects() {
                   <Maximize2 size={15} aria-hidden="true" />
                   <span>Details</span>
                 </button>
+
+                {project.detail && (
+                  <Link className="project-read-link" to={project.detail}>
+                    Ausführlich lesen
+                  </Link>
+                )}
               </div>
             </div>
           </motion.article>
@@ -190,6 +199,12 @@ export default function Projects() {
                   <span>{selected.buttonText}</span>
                   <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
+
+                {selected.detail && (
+                  <Link className="project-modal-read" to={selected.detail} onClick={() => setSelected(null)}>
+                    Hintergrund & Technik im Detail
+                  </Link>
+                )}
               </div>
             </motion.div>
           </motion.div>
@@ -221,6 +236,33 @@ export default function Projects() {
           border-color: rgba(224, 241, 31, 0.45);
           transform: translateY(-4px);
           box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(224, 241, 31, 0.08);
+        }
+
+        .project-read-link {
+          font-family: var(--font-ui);
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--text-muted);
+          text-decoration: none;
+          border-bottom: 1px solid rgba(240, 240, 240, 0.25);
+          padding-bottom: 2px;
+          transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .project-read-link:hover {
+          color: var(--accent-color);
+          border-color: var(--accent-color);
+        }
+
+        .project-modal-read {
+          display: inline-block;
+          margin-top: 14px;
+          font-family: var(--font-ui);
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--accent-color);
+          text-decoration: underline;
+          text-underline-offset: 3px;
         }
 
         .project-image-container {
