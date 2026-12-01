@@ -4,143 +4,140 @@
 
 export const pages = [
   {
-    slug: 'hosting-ikaria-dev',
+    slug: 'ikaria-os',
     section: 'projekte',
-    path: '/projekte/hosting-ikaria-dev',
-    category: 'Hosting & Infrastruktur',
-    title: 'Hosting.ikaria.dev: Dienste selbst betreiben',
-    kicker: 'Hosting.ikaria.dev',
-    h1: 'Eigene Dienste auf eigener Hardware',
+    path: '/projekte/ikaria-os',
+    category: 'Eigenentwicklung & Homelab',
+    title: 'Ikaria OS: persönliche Startseite für das Homelab',
+    kicker: 'Ikaria OS',
+    h1: 'Eine Startseite, die den Tag zusammenfasst',
     description:
-      'Wie ich Webprojekte und Dienste auf einem selbst gebauten Homeserver betreibe: Proxmox, getrennte VMs, Docker nur wo sinnvoll, Cloudflare Tunnel statt Portfreigaben.',
+      'Ikaria OS ist meine selbst gebaute Live-Startseite: Heute-Übersicht, Mail, To-dos, Notizen, Homelab-Alerts und KI-Seitenleiste in einem Dashboard – absichtlich nur im Heimnetz.',
     excerpt:
-      'Ich betreibe meine Webprojekte auf einem eigenen Server zu Hause statt bei einem Cloud-Anbieter: Proxmox als Basis, pro Aufgabengebiet eine eigene VM, Docker nur dort, wo es wirklich hilft – und die Erreichbarkeit von außen über Cloudflare Tunnel statt offener Ports am Router.',
-    date: '2026-11-30',
-    readingTime: 8,
-    hero: '/assets/hosting.png',
-    heroAlt: 'Hosting.ikaria.dev – Dashboard der selbst betriebenen Hosting-Plattform',
-    tags: ['Proxmox', 'Linux', 'Docker', 'Cloudflare Tunnel', 'Homeserver'],
-    facts: [
-      { label: 'Aufgabe', value: 'Betrieb eigener Web- und Verwaltungsdienste' },
-      { label: 'Basis', value: 'Proxmox VE, Linux-VMs, Docker-Container' },
-      { label: 'Erreichbarkeit', value: 'Cloudflare Tunnel, keine offenen Router-Ports' },
-      { label: 'Prozessverwaltung', value: 'systemd (User-Services) und PM2 für Node-Dienste' },
-      { label: 'Status', value: 'produktiv im Eigenbetrieb' }
-    ],
-    sections: [
-      {
-        h2: 'Warum eigener Server statt Cloud',
-        p: [
-          'Der Auslöser war kein Prinzip, sondern eine Rechnung: Mehrere kleine Projekte, die dauerhaft laufen sollen, kosten bei den üblichen Plattformen schnell mehr, als die Hardware zu Hause an Strom verbraucht – und jede davon bringt ihre eigene Datenbank, ihre eigenen Grenzen und ihre eigenen Rechnungen mit.',
-          'Der zweite Grund war Kontrolle über die Daten. Rezepte, Notizen und Backups sollen dort liegen, wo ich sie selbst sichere, und nicht in einem Tarif, den ich nicht lesen kann. Deshalb gibt es kein Supabase, kein Firebase und keine US-Cloud als Backend – die Dienste laufen auf einem Server, der in meinem Regal steht.'
-        ]
-      },
-      {
-        h2: 'Aufbau: ein Hypervisor, viele kleine Maschinen',
-        p: [
-          'Basis ist Proxmox VE auf einem selbst aufgebauten Rechner. Darauf liegt nicht ein großer Server mit allem, sondern pro Aufgabengebiet eine eigene virtuelle Maschine. Das klingt nach Overhead, spart in der Praxis aber sehr viel Ärger: Wenn ein Dienst Mist baut, startet man eine VM neu, und alles andere läuft weiter.',
-          'Docker setze ich bewusst nur auf einer der Maschinen ein, für Dienste, die als Container geliefert werden. Auf der anderen VM läuft alles direkt über systemd. Diese Trennung hat mir mehr gebracht als jeder Versuch, alles in ein einziges Container-Setup zu pressen: Node-Dienste, die dauerhaft laufen sollen, sind als systemd-User-Service mit aktiviertem Linger schlicht robuster als in einem Container mit eigener Prozessverwaltung.'
-        ],
-        list: [
-          'Proxmox VE als Hypervisor, Snapshots vor jedem riskanten Eingriff',
-          'Eine VM für containerisierte Dienste (Docker), eine VM ohne Docker für Node- und Systemdienste',
-          'Langlebige Prozesse über systemd --user und linger, nicht über eine offene SSH-Sitzung',
-          'PM2 dort, wo mehrere Node-Dienste gebündelt verwaltet und beim Boot mitgestartet werden sollen'
-        ]
-      },
-      {
-        h2: 'Erreichbarkeit ohne offene Ports',
-        p: [
-          'Der Router zu Hause bekommt keine Portfreigaben. Stattdessen baut cloudflared eine ausgehende Verbindung zu Cloudflare auf, und die DNS-Einträge der Subdomains zeigen auf diese Tunnel. Von außen ist damit nur das sichtbar, was ich explizit veröffentliche – nicht die gesamte Infrastruktur.',
-          'Der Tunnel selbst läuft als systemd-User-Service. Das ist der Punkt, an dem ich am längsten gebraucht habe: Ein Tunnel, den man in einer SSH-Sitzung startet, ist nach dem nächsten Verbindungsabbruch weg. Mit einer User-Unit plus Linger überlebt er Reboots und Logout.'
-        ]
-      },
-      {
-        h2: 'Die Fehler, die ich gemacht habe',
-        p: [
-          'Der teuerste Fehler war der CPU-Typ der VMs. In Proxmox ist standardmäßig ein generisches Modell eingestellt, und moderne Binaries – etwa CLI-Werkzeuge, die AVX2 voraussetzen – starten darin nicht mit einer Fehlermeldung, sondern stürzen ohne erkennbaren Grund ab. Die Lösung war unspektakulär: CPU-Typ auf den Host setzen, VM einmal komplett stoppen und neu starten. Ein Neustart aus dem Gastsystem reicht dafür nicht.',
-          'Der zweite Fehler war Optimismus bei Backups. Inzwischen gilt: Vor jedem Eingriff, bei dem ich Daten verlieren könnte, wird gesichert – auch bei Ordnern, die in .gitignore stehen und deshalb nirgends sonst existieren. Genau die sind im Zweifel unersetzlich.'
-        ]
-      },
-      {
-        h2: 'Was ich heute anders machen würde',
-        p: [
-          'Ich würde früher mit getrennten VMs anfangen und nicht versuchen, alles auf einer Maschine zu stapeln, „weil es ja läuft“. Und ich würde die Erreichbarkeit von Anfang an über den Tunnel lösen statt über Portfreigaben, weil der Umstieg später bedeutet, jeden Dienst einzeln anzufassen.',
-          'Offen ist die Überwachung: Ein Dienst, der still stirbt, fällt oft erst auf, wenn jemand die Seite aufruft. Ein einfacher Health-Check mit Benachrichtigung steht auf der Liste.'
-        ]
-      }
-    ],
-    links: [{ label: 'Hosting.ikaria.dev öffnen', href: 'https://hosting.ikaria.dev' }],
-    related: ['cookary', 'github-pages-ssr-prerendering']
-  },
-  {
-    slug: 'cookary',
-    section: 'projekte',
-    path: '/projekte/cookary',
-    category: 'Web-App & KI',
-    title: 'Cookary: Rezeptplanung mit eigenem Backend',
-    kicker: 'Cookary',
-    h1: 'Rezepte, Wochenplan und Einkaufsliste an einem Ort',
-    description:
-      'Cookary ist meine Rezept- und Kochplattform: Rezepte aus sozialen Medien strukturiert importieren, Woche per KI planen, Einkaufsliste mit Preisen. Self-hosted auf eigener Hardware.',
-    excerpt:
-      'Cookary ist eine Rezept- und Kochplattform, die ich für den eigenen Alltag gebaut habe: Rezepte aus sozialen Medien landen strukturiert in der Datenbank, die Woche wird per KI geplant, und am Ende steht eine Einkaufsliste mit Preisen. Das Backend läuft self-hosted auf eigener Hardware.',
+      'Ikaria OS ist eine Startseite, die mir morgens in einem Bild zeigt, was heute ansteht: Termine, ungelesene Mails, offene Aufgaben, Zustand der Dienste im Homelab – dazu ein KI-Chat, der auf diese Daten zugreifen kann. Gebaut mit Hono und React, gespeichert in JSON-Dateien, erreichbar nur im eigenen Netz.',
     date: '2026-11-30',
     readingTime: 7,
-    hero: '/assets/cookary.png',
-    heroAlt: 'Cookary – Oberfläche der Rezept- und Wochenplanungs-Plattform',
-    tags: ['React', 'PocketBase', 'KI', 'Expo', 'Self-hosted'],
+    hero: '/assets/ikaria_os.png',
+    heroAlt: 'Ikaria OS – Cover der selbst gebauten Live-Startseite mit Kachel-Layout',
+    tags: ['React', 'TypeScript', 'Hono', 'Homelab', 'Proxmox', 'Expo'],
     facts: [
-      { label: 'Aufgabe', value: 'Rezepte organisieren, Woche planen, Einkauf kalkulieren' },
-      { label: 'Frontend', value: 'React-Web-App, zusätzlich Android-App mit Expo/React Native' },
-      { label: 'Backend', value: 'PocketBase, self-hosted auf eigener VM' },
-      { label: 'Besonderheit', value: 'Strukturierter Import aus Social-Media-Rezepten' },
-      { label: 'Status', value: 'in aktiver Entwicklung' }
+      { label: 'Aufgabe', value: 'Ein Ort für Tagesübersicht, Mail, To-dos, Notizen und Dienste-Status' },
+      { label: 'Stack', value: 'Hono-API auf Node, React + TypeScript im Frontend, JSON als Speicher' },
+      { label: 'Integrationen', value: 'Proxmox, Uptime Kuma, Gmail (IMAP), Kalender (iCal), Checkmk, Hermes' },
+      { label: 'Handy', value: 'Android-App, Kopplung per 6-stelligem Code und Gerätetoken' },
+      { label: 'Betrieb', value: 'nur im Heimnetz, ohne Anmeldung – bewusst nicht öffentlich' }
     ],
     sections: [
       {
-        h2: 'Das Problem: Rezepte versinken in Screenshots',
+        h2: 'Warum eine eigene Startseite',
         p: [
-          'Rezepte sammle ich seit Jahren – als Screenshot, als gemerkten Post, als Link in einer Chat-Historie. Wiederfinden lässt sich davon nichts, und planen schon gar nicht. Bestehende Apps lösen das teilweise, wollten aber entweder ein Konto bei einem Cloud-Anbieter oder waren auf ein Ökosystem festgelegt.',
-          'Cookary dreht das um: Ein Rezept ist bei mir ein Datensatz mit Zutaten, Mengen, Einheiten, Schritten, Zeitaufwand und Portionen – nicht ein Bild von einem Text. Erst dadurch kann eine Wochenplanung überhaupt sinnvoll rechnen.'
+          'Ich hatte irgendwann sieben Tabs, die ich jeden Morgen der Reihe nach aufgemacht habe: Kalender, Mail, Aufgaben, Proxmox, Monitoring, Notizen. Jeder Dienst für sich war in Ordnung, die Summe war eine Ritualaufgabe von zehn Minuten.',
+          'Ikaria OS dreht das um: eine Seite, die diese Quellen einsammelt und als Kacheln anzeigt. Was mich interessiert, steht oben; alles andere ist einen Scroll entfernt. Und weil die Oberfläche nur mir dient, darf sie Dinge, die eine öffentliche App nie dürfte – zum Beispiel ohne Anmeldung direkt im Heimnetz laufen.'
         ]
       },
       {
-        h2: 'Import statt Abtippen',
+        h2: 'Aufbau: wenig Magie, viel Datei',
         p: [
-          'Der wichtigste Teil ist der Import. Ein Rezept aus einem sozialen Netzwerk kommt selten in einer Form, die sich sauber parsen lässt: Mengenangaben schwanken zwischen „2 EL“, „ein Schuss“ und „nach Geschmack“, Einheiten sind abgekürzt oder fehlen, und derselbe Artikel heißt in zwei Rezepten anders.',
-          'Deshalb normalisiere ich Zutaten in eigene Datensätze: Name, Menge, Einheit, optionale Notiz. Erst diese Normalisierung macht aus drei Rezepten eine Einkaufsliste, in der nicht dreimal „Zwiebel“ steht, sondern einmal die Summe.'
+          'Der Server ist eine kleine Hono-API auf Node, die das gebaute Frontend gleich mit ausliefert. Gespeichert wird in JSON-Dateien, die atomar geschrieben werden – kein Datenbankserver, kein Container-Stack, nichts, was um drei Uhr nachts ein Update zieht. Ein Neustart kostet Sekunden, ein Backup ist ein Dateikopie.',
+          'Im Frontend liegt React mit TypeScript, die Kacheln sind frei anordenbar über ein Grid-Layout. Alle API-Aufrufe sind relativ, deshalb läuft die App auch unter einem Unterpfad – praktisch, weil sie so hinter demselben Cloudflare-Tunnel hängt wie die anderen Dienste.'
         ],
         list: [
-          'Zutaten als normalisierte Datensätze statt Freitext',
-          'Einheiten mit Umrechnung, damit aus Gramm und Packungen eine Summe wird',
-          'Unschärfen („nach Geschmack“) bleiben als Notiz erhalten, statt die Planung zu blockieren'
+          'Hono-API liefert Frontend und Daten aus einer Hand',
+          'JSON-Speicher statt Datenbankserver: schnell gesichert, leicht zu lesen',
+          'Kacheln frei verschiebbar, Anordnung wird gespeichert',
+          'Relative API-Pfade, damit der Betrieb unter einem Unterpfad funktioniert'
         ]
       },
       {
-        h2: 'Wochenplanung mit KI',
+        h2: 'Die Integrationen',
         p: [
-          'Die Wochenplanung ist der Teil, bei dem KI tatsächlich Mehrwert bringt – nicht als Chatfenster, sondern als Vorschlag, der Randbedingungen einhält: wie viele Portionen, welche Mahlzeiten, was schon im Kühlschrank liegt, wie viel Zeit an welchem Tag realistisch ist.',
-          'Wichtig war mir, dass der Vorschlag überprüfbar bleibt. Die KI schlägt vor, ich kann jeden Slot austauschen, und am Ende entsteht die Einkaufsliste deterministisch aus den gewählten Rezepten – nicht aus einem zweiten Modellaufruf, der plötzlich andere Mengen erfindet.'
+          'Der Wert der Seite hängt an den Anschlüssen: Proxmox liefert den Zustand der VMs, Uptime Kuma und Checkmk die Erreichbarkeit der Dienste, Gmail per IMAP die ungelesenen Mails, ein iCal-Feed die Termine. Dazu kommt eine eigene Anbindung an meinen Agenten-Stack für den Chat in der Seitenleiste.',
+          'Wichtig war mir, dass Schlüssel und Zugangsdaten den Server nie verlassen: Das Frontend fragt nur den Verbindungsstatus ab, nie die Zugangsdaten selbst. Jede Integration meldet „verbunden“ oder „nicht konfiguriert“ – mehr braucht die Oberfläche nicht.'
         ]
       },
       {
-        h2: 'Einkauf mit Preisen',
+        h2: 'Handy ohne offene Türen',
         p: [
-          'Weil eine Liste ohne Preise nur die halbe Antwort ist, kommt eine Preisschätzung dazu: Was kostet der Einkauf ungefähr, und wie verändert sich das, wenn ich eine Zutat tausche. Die Preise kommen aus eigenen Abfragen und werden zwischengespeichert, damit die Liste schnell bleibt und nicht bei jedem Aufruf neu scrape-t.',
-          'Genau hier steckt die meiste Arbeit – nicht in der Oberfläche, sondern in der Frage, welche Quelle für welchen Artikel verlässlich ist und wie man erkennt, dass eine Angabe veraltet ist.'
+          'Zur Web-Oberfläche gehört eine Android-App. Statt die API öffentlich zu machen, koppelt man das Gerät im Heimnetz: Die Oberfläche zeigt einen sechsstelligen Code samt QR-Bild, die App schickt ihn an die API und bekommt ein Gerätetoken. Gespeichert wird davon nur ein SHA-256-Abdruck, und ein Gerät lässt sich sofort trennen.',
+          'Die App selbst wird vom Server ausgeliefert – wer sie braucht, lädt sie direkt aus der Oberfläche. Auch das ist bewusst gegen den App-Store gebaut: kein Review, keine Fristen, keine Abhängigkeit.'
         ]
       },
       {
-        h2: 'Self-hosted, mit Absicht',
+        h2: 'Grenzen, die Absicht sind',
         p: [
-          'Cookary läuft auf meiner eigenen Infrastruktur, mit PocketBase als Backend statt eines Cloud-BaaS. Das kostet Zeit bei Betrieb und Backups, bringt aber zwei Dinge, die mir wichtig sind: Die Rezeptdaten liegen bei mir, und ich kann das Schema ändern, ohne auf die Grenzen eines Tarifs zu schauen.',
-          'Als zweiter Client entsteht eine Android-App mit Expo und React Native. Sie teilt sich die Daten mit der Web-App, damit dieselbe Planung auf dem Handy in der Küche funktioniert – dort, wo man sie tatsächlich braucht.'
+          'Ikaria OS ist ein Ein-Personen-Werkzeug. Es gibt keine Anmeldung, keine Rollen, keine Mandanten – deshalb läuft es ausschließlich im Heimnetz und wird nicht ins Internet gestellt. Das ist keine fehlende Funktion, sondern die Sicherheitsentscheidung, die das Projekt überhaupt so klein hält.',
+          'Was ich noch verbessern will: eine echte Ausfallbenachrichtigung, damit ich merke, wenn ein Dienst stirbt, ohne die Seite zu öffnen. Und Aufräumen im Datenmodell – nach ein paar Monaten merkt man, welche Kacheln man nie anschaut.'
         ]
       }
     ],
-    links: [{ label: 'Cookary öffnen', href: 'https://cookary.ikaria.dev' }],
-    related: ['hosting-ikaria-dev']
+    links: [],
+    related: ['chemical-intelligence', 'homeserver-proxmox-setup']
+  },
+  {
+    slug: 'chemical-intelligence',
+    section: 'projekte',
+    path: '/projekte/chemical-intelligence',
+    category: 'TV & Wissenschaft',
+    title: 'Chemical Intelligence: Das School Battle auf PULS 4',
+    kicker: 'Chemical Intelligence',
+    h1: 'Mit der Schule im Chemie-Duell vor der Kamera',
+    description:
+      'Mit dem BG/BRG St. Pölten bei „Chemical Intelligence: Das School Battle“ auf PULS 4 und JOYN: Lavalampe ohne Strom, Slime in zwei Minuten – und jeder Punkt bringt Geld für die Schule.',
+    excerpt:
+      'Im November 2026 war ich mit dem Team des BG/BRG St. Pölten Teil der vierten Staffel von „Chemical Intelligence“: sechs österreichische Schulen, echte Experimente statt Tests, Moderation Julia Winkler – und für jeden erspielten Punkt 50 Euro für ein Schulprojekt.',
+    date: '2026-11-30',
+    readingTime: 5,
+    hero: '/assets/chemical.jpg',
+    heroAlt: 'Team des BG/BRG St. Pölten im Chemiesaal mit Molekülmodell vor der Tafel',
+    heroCredit: 'Foto: PULS 4 / Laura Ahammer',
+    tags: ['TV', 'Chemie', 'PULS 4', 'JOYN', 'MINT'],
+    facts: [
+      { label: 'Format', value: '„Chemical Intelligence: Das School Battle“, 4. Staffel' },
+      { label: 'Sender', value: 'PULS 4 und JOYN, sonntags 18:55 Uhr' },
+      { label: 'Moderation', value: 'Julia Winkler' },
+      { label: 'Team', value: 'BG/BRG St. Pölten, erste Folge gegen das BRG Kepler (Graz)' },
+      { label: 'Preisgeld', value: '50 Euro pro Punkt, im Finale 100 Euro – für ein Schulprojekt' }
+    ],
+    sections: [
+      {
+        h2: 'Worum es ging',
+        p: [
+          '„Chemical Intelligence“ ist eine Sendung, die der Fachverband der Chemischen Industrie Österreichs gemeinsam mit PULS 4 entwickelt hat – mit dem Ziel, jungen Leuten zu zeigen, dass Chemie mehr ist als Formeln an der Tafel. In der vierten Staffel passierte zum ersten Mal das, was das Format eigentlich nahelegt: Schulklassen traten direkt gegeneinander an.',
+          'Sechs Schulen aus fünf Bundesländern, drei Vorrunden, ein Finale. Unser Team vom BG/BRG St. Pölten war in der ersten Folge am 1. November 2026 gegen das BRG Kepler aus Graz dran.'
+        ]
+      },
+      {
+        h2: 'Die Aufgaben: Erst leuchten, dann kleben',
+        p: [
+          'Die erste Challenge klang einfach und war es nicht: eine Lavalampe bauen, ganz ohne Strom. Wer die Dichteunterschiede richtig einschätzt, bekommt die Blasen in Bewegung – wer zu schnell mischt, bekommt eine trübe Brühe.',
+          'Danach wurde es glitschig. In der „Slime Factory“ lag ein Satz Zutaten bereit: Kontaktlinsenlösung, Lebensmittelfarbe, Natron, Essig, Kleber, Zitronensäure. Der Haken: Nicht alles davon gehört in die Mischung, und die Zeit war auf zwei Minuten begrenzt. Zwischen den Experimenten kamen Quizfragen, die genauso zählten wie ein gelungenes Experiment.'
+        ],
+        list: [
+          'Challenge 1: Lavalampe ohne Strom',
+          'Challenge 2: Slime unter Zeitdruck, mit überflüssigen Zutaten',
+          'Dazwischen: Quizfragen zu Chemie und Alltag'
+        ]
+      },
+      {
+        h2: 'Punkte, die zu Geld werden',
+        p: [
+          'Das Besondere am Format ist die Rechnung dahinter: Jeder erspielte Punkt bringt dem Team 50 Euro, im Finale sogar 100 Euro – ausgezahlt für ein selbst gewähltes Schulprojekt. Es ging also nicht nur um einen Titel, sondern um Ausstattung, die am Ende im Chemiesaal bleibt.',
+          'Für mich war das der spannendste Teil: Ein Wettbewerb, bei dem man nicht für eine Note arbeitet, sondern für etwas, das danach allen zugutekommt.'
+        ]
+      },
+      {
+        h2: 'Was ich mitgenommen habe',
+        p: [
+          'Vor der Kamera zu experimentieren ist etwas anderes, als es im Unterricht zu tun. Zwei Minuten Zeit, ein Team, das gleichzeitig redet, und eine Moderatorin, die nachfragt – da merkt man, wie viel Routine im normalen Ablauf steckt.',
+          'Inhaltlich hat sich mein Blick auf Chemie verschoben: Weg von „welche Formel brauche ich“, hin zu „was passiert eigentlich, wenn ich diese beiden Sachen zusammengebe“. Genau das versucht die Sendung zu zeigen, und bei mir hat es funktioniert.'
+        ]
+      }
+    ],
+    links: [
+      { label: 'Bericht auf heute.at', href: 'https://www.heute.at/s/schleim-experimente-preisgeld-schueler-kaempfen-im-tv-120275222' },
+      { label: 'Pressemitteilung PULS 4', href: 'https://www.prosiebensat1puls4.com/n/261030-ci-schoolbattle-f1-puls4-joyn/' }
+    ],
+    related: ['ikaria-os']
   },
   {
     slug: 'github-pages-ssr-prerendering',
@@ -215,7 +212,7 @@ export const pages = [
       }
     ],
     links: [],
-    related: ['hosting-ikaria-dev']
+    related: ['ikaria-os']
   },
   {
     slug: 'homeserver-proxmox-setup',
@@ -283,7 +280,7 @@ export const pages = [
       }
     ],
     links: [],
-    related: ['hosting-ikaria-dev', 'github-pages-ssr-prerendering']
+    related: ['ikaria-os', 'github-pages-ssr-prerendering']
   }
 ];
 

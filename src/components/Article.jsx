@@ -55,6 +55,7 @@ export default function Article({ page }) {
                 fetchPriority="high"
                 decoding="async"
               />
+              {page.heroCredit && <figcaption>{page.heroCredit}</figcaption>}
             </figure>
 
             <section className="article-facts" aria-label="Kurzüberblick">
@@ -208,6 +209,13 @@ export default function Article({ page }) {
         .article-meta .dot {
           width: 3px; height: 3px; border-radius: 50%;
           background: rgba(240, 240, 240, 0.35);
+        }
+
+        .article-figure figcaption {
+          font-family: var(--font-ui);
+          font-size: 11.5px;
+          color: var(--text-muted);
+          padding: 8px 2px 0;
         }
 
         .article-figure {

@@ -6,18 +6,32 @@ import SectionHeader from './SectionHeader';
 
 const projects = [
   {
-    id: 'hosting',
-    category: 'Hosting & Infrastruktur',
-    title: 'Hosting.ikaria.dev',
+    id: 'ikaria_os',
+    category: 'Eigenentwicklung & Homelab',
+    title: 'Ikaria OS',
     description:
-      'Eigene Hosting-Plattform auf Basis von Linux-VMs und Docker-Containern, betrieben auf einem selbst aufgebauten Homeserver. Die Dienste sind über Cloudflare-Tunnel weltweit sicher erreichbar und dienen als verlässliche Basis für eigene Webprojekte.',
-    highlights: ['Linux-VMs & Docker-Orchestrierung', 'Zero-Trust-Tunneling via Cloudflare', 'Eigenbetriebene Test- & Produktionsumgebung'],
-    tags: ['Linux', 'Docker', 'Cloudflare Tunnel', 'Homeserver'],
-    image: '/assets/hosting.png',
-    link: 'https://hosting.ikaria.dev',
-    buttonText: 'Hosting ansehen',
-    detail: '/projekte/hosting-ikaria-dev',
-    alt: 'Hosting.ikaria.dev – Dashboard und Serverinfrastruktur der Hosting-Plattform von Ilias Kapusta'
+      'Selbst gebaute Live-Startseite für das Homelab: Tagesübersicht, Mails, To-dos, Notizen und der Zustand aller Dienste in einem Dashboard. Hono-API, React mit TypeScript, dazu eine Android-App, die per Code gekoppelt wird – bewusst nur im Heimnetz.',
+    highlights: ['Eine Seite für Tag, Mail, Aufgaben und Dienste-Status', 'Hono-API + React/TypeScript, JSON-Speicher', 'Android-App mit Gerätekopplung per Code'],
+    tags: ['React', 'TypeScript', 'Hono', 'Proxmox', 'Expo'],
+    image: '/assets/ikaria_os.png',
+    link: null,
+    buttonText: null,
+    detail: '/projekte/ikaria-os',
+    alt: 'Ikaria OS – Cover der selbst gebauten Live-Startseite mit Kachel-Layout'
+  },
+  {
+    id: 'chemical',
+    category: 'TV & Wissenschaft',
+    title: 'Chemical Intelligence',
+    description:
+      'Mit dem Team des BG/BRG St. Pölten bei „Chemical Intelligence: Das School Battle“ auf PULS 4 und JOYN: Lavalampe ohne Strom, Slime in zwei Minuten, Quizfragen – und für jeden Punkt Geld für ein Schulprojekt.',
+    highlights: ['Erste Folge gegen das BRG Kepler (Graz)', 'Moderation Julia Winkler, PULS 4 & JOYN', '50 Euro pro Punkt für ein Schulprojekt'],
+    tags: ['TV', 'Chemie', 'PULS 4', 'MINT'],
+    image: '/assets/chemical.jpg',
+    link: 'https://www.prosiebensat1puls4.com/n/261030-ci-schoolbattle-f1-puls4-joyn/',
+    buttonText: 'Zur Sendung',
+    detail: '/projekte/chemical-intelligence',
+    alt: 'Team des BG/BRG St. Pölten im Chemiesaal mit Molekülmodell vor der Tafel'
   },
   {
     id: 'ikaria_games',
@@ -31,20 +45,6 @@ const projects = [
     link: 'https://www.youtube.com/@ikariagames',
     buttonText: 'Kanal ansehen',
     alt: 'Ikaria Games – YouTube-Kanal und Medienprojekte von Ilias Kapusta'
-  },
-  {
-    id: 'cookary',
-    category: 'Web App & KI',
-    title: 'Cookary',
-    description:
-      'Umfassende Rezept- und Kochplattform mit KI-gestützten Rezeptvorschlägen, intelligenter Wochenplanung und automatischen Einkaufslisten. Entwickelt, um Rezepte aus sozialen Medien strukturiert zu organisieren und den Kochalltag spürbar zu erleichtern.',
-    highlights: ['KI-gestützte Rezeptvorschläge', 'Intelligente Wochenplanung & Einkaufsliste', 'Modernes UI/UX mit React'],
-    tags: ['React', 'KI-Integration', 'Web App', 'UI/UX Design'],
-    image: '/assets/cookary.png',
-    link: 'https://cookary.ikaria.dev',
-    buttonText: 'Web-App ansehen',
-    detail: '/projekte/cookary',
-    alt: 'Cookary – KI-unterstützte Rezept- und Meal-Planning-Plattform von Ilias Kapusta'
   },
   {
     id: 'tmk',
@@ -110,16 +110,18 @@ export default function Projects() {
               </div>
 
               <div className="project-footer">
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-btn"
-                  aria-label={`${project.title} öffnen (externer Link)`}
-                >
-                  <span>{project.buttonText}</span>
-                  <ArrowUpRight size={17} aria-hidden="true" />
-                </a>
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-btn"
+                    aria-label={`${project.title} öffnen (externer Link)`}
+                  >
+                    <span>{project.buttonText}</span>
+                    <ArrowUpRight size={17} aria-hidden="true" />
+                  </a>
+                )}
 
                 <button
                   type="button"
@@ -190,15 +192,17 @@ export default function Projects() {
                   ))}
                 </ul>
 
-                <a
-                  href={selected.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-btn"
-                >
-                  <span>{selected.buttonText}</span>
-                  <ArrowUpRight size={17} aria-hidden="true" />
-                </a>
+                {selected.link && (
+                  <a
+                    href={selected.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-btn"
+                  >
+                    <span>{selected.buttonText}</span>
+                    <ArrowUpRight size={17} aria-hidden="true" />
+                  </a>
+                )}
 
                 {selected.detail && (
                   <Link className="project-modal-read" to={selected.detail} onClick={() => setSelected(null)}>
