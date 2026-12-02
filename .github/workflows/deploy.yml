@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+env:
+  SITE_HOST: ilias.ikaria.dev
+  INDEXNOW_KEY: b9f8b6e9992a67db7dbfd88d92329319
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -32,23 +36,48 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
 
-      # IndexNow informiert Bing (und weitere Teilnehmer) sofort über Änderungen.
-      # Wichtig für Copilot/AI-Antworten, die auf dem Bing-Index basieren.
-      # Google nutzt IndexNow nicht — dessen Discovery läuft weiter über die Sitemap.
+      # IndexNow meldet geänderte URLs an Bing, Yandex, Seznam und weitere Teilnehmer.
+      # Wichtig für Copilot und andere KI-Antworten, die auf dem Bing-Index aufbauen.
+      # Google nutzt IndexNow nicht - dort läuft die Discovery weiter über die Sitemap.
+      # Meldet alle URLs aus der Sitemap, damit neue Unterseiten automatisch mitgehen.
       - name: Ping IndexNow
         continue-on-error: true
         run: |
-          sleep 30
-          curl -sS -X POST "https://api.indexnow.org/indexnow" \
-            -H "Content-Type: application/json; charset=utf-8" \
-            -d '{
-              "host": "ilias.ikaria.dev",
-              "key": "b9f8b6e9992a67db7dbfd88d92329319",
-              "keyLocation": "https://ilias.ikaria.dev/b9f8b6e9992a67db7dbfd88d92329319.txt",
-              "urlList": [
-                "https://ilias.ikaria.dev/",
-                "https://ilias.ikaria.dev/sitemap.xml"
-              ]
-            }' \
-            -w "\nIndexNow HTTP %{http_code}\n"
+          set -uo pipefail
+          HOST="$SITE_HOST"
+          KEY="$INDEXNOW_KEY"
+          KEY_URL="https://$HOST/$KEY.txt"
 
+          # Warten, bis GitHub Pages die neue Version ausliefert (max. ~2 Minuten)
+          code=000
+          for i in $(seq 1 12); do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -m 15 "$KEY_URL" || echo 000)
+            echo "Key-Datei: HTTP $code (Versuch $i)"
+            [ "$code" = "200" ] && break
+            sleep 10
+          done
+          if [ "$code" != "200" ]; then
+            echo "Key-Datei nicht erreichbar - IndexNow übersprungen."
+            exit 0
+          fi
+
+          # URLs aus der Sitemap der Live-Seite lesen
+          urls=$(curl -sS -m 30 "https://$HOST/sitemap.xml" | grep -oE '<loc>[^<]+' | sed 's|<loc>||' | sort -u)
+          count=$(printf '%s\n' "$urls" | grep -c . || true)
+          echo "$count URL(s) aus der Sitemap:"
+          printf '%s\n' "$urls"
+
+          if [ "$count" -eq 0 ]; then
+            echo "Keine URLs gefunden - IndexNow übersprungen."
+            exit 0
+          fi
+
+          body=$(printf '%s\n' "$urls" | jq -R . | jq -s -c \
+            --arg host "$HOST" --arg key "$KEY" --arg kl "$KEY_URL" \
+            '{host: $host, key: $key, keyLocation: $kl, urlList: .}')
+
+          echo "Payload: $body"
+          curl -sS -m 30 -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "$body" \
+            -w "\nIndexNow HTTP %{http_code} (200/202 = angenommen)\n"
