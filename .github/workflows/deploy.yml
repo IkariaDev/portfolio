@@ -10,7 +10,7 @@ permissions:
 
 env:
   SITE_HOST: ilias.ikaria.dev
-  INDEXNOW_KEY: b9f8b6e9992a67db7dbfd88d92329319
+  INDEXNOW_KEY: 1fdb6c37ce1a46a58df8e3e5d3a23feb
 
 jobs:
   build-and-deploy:
