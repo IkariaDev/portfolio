@@ -7,9 +7,13 @@
     <!-- Primary SEO Meta Tags -->
     <title>Ilias Kapusta | Portfolio aus Niederösterreich, Österreich</title>
     <meta name="description" content="Offizielles Portfolio von Ilias Kapusta aus Niederösterreich, Österreich. Einblicke in Webentwicklung, App-Prototypen, Server-Hosting und Medienprojekte." />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
     <meta name="msvalidate.01" content="BC3F6631CFB2F96984BAB37C998735AB" />
     <link rel="canonical" href="https://ilias.ikaria.dev/" />
+
+    <!-- LCP: Avatar früh und in optimierter Größe laden (früher: 595 KB PNG) -->
+    <link rel="preload" as="image" href="/assets/avatar-520.webp" type="image/webp" fetchpriority="high" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -43,7 +47,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400..700&family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet" />
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -70,7 +74,7 @@
             "@id": "https://ilias.ikaria.dev/#website"
           },
           "inLanguage": "de-AT",
-          "dateModified": "2026-11-28",
+          "dateModified": "@@BUILD_DATE@@",
           "description": "Offizielles Portfolio und Projekte von Ilias Kapusta – Schüler, Entwickler und Creator aus Niederösterreich, Österreich.",
           "mainEntity": {
             "@id": "https://ilias.ikaria.dev/#person"
@@ -87,7 +91,7 @@
           "familyName": "Kapusta",
           "alternateName": ["IkariaDev", "Ikaria"],
           "url": "https://ilias.ikaria.dev/",
-          "image": "https://ilias.ikaria.dev/assets/avatar.png",
+          "image": "https://ilias.ikaria.dev/assets/avatar-520.png",
           "email": "mailto:contact@ikaria.dev",
           "description": "Schüler, Entwickler und Creator aus Niederösterreich, Österreich mit Fokus auf Web-, App-, Hosting- und Medienprojekte.",
           "jobTitle": "Entwickler & Creator",
@@ -116,11 +120,19 @@
             }
           ],
           "knowsLanguage": ["de", "en", "es"],
+          "mainEntityOfPage": {
+            "@id": "https://ilias.ikaria.dev/#webpage"
+          },
           "sameAs": [
             "https://github.com/IkariaDev",
-            "https://www.youtube.com/@ikariagames",
-            "https://hosting.ikaria.dev",
-            "https://cookary.ikaria.dev"
+            "https://www.youtube.com/@ikariagames"
+          ],
+          "owns": [
+            { "@id": "https://ilias.ikaria.dev/#project-ikaria-os" }
+          ],
+          "subjectOf": [
+            { "@id": "https://ilias.ikaria.dev/#project-ikaria-games" },
+            { "@id": "https://ilias.ikaria.dev/#project-chemical-intelligence" }
           ],
           "knowsAbout": [
             "Web Development",
@@ -134,22 +146,22 @@
         },
         {
           "@type": "SoftwareApplication",
-          "@id": "https://ilias.ikaria.dev/#project-cookary",
-          "name": "Cookary",
-          "url": "https://cookary.ikaria.dev",
-          "applicationCategory": "LifestyleApplication",
-          "operatingSystem": "Web",
-          "description": "KI-gestützte Rezept- und Kochplattform mit intelligenter Wochenplanung und automatischen Einkaufslisten von Ilias Kapusta.",
+          "@id": "https://ilias.ikaria.dev/#project-ikaria-os",
+          "name": "Ikaria OS",
+          "url": "https://ilias.ikaria.dev/projekte/ikaria-os",
+          "applicationCategory": "ProductivityApplication",
+          "operatingSystem": "Web, Android",
+          "description": "Selbst gebaute Live-Startseite für das Homelab: Tagesübersicht, Mails, To-dos, Notizen, Dienste-Status und KI-Seitenleiste in einem Dashboard, dazu eine Android-App mit Gerätekopplung.",
           "author": {
             "@id": "https://ilias.ikaria.dev/#person"
           }
         },
         {
           "@type": "CreativeWork",
-          "@id": "https://ilias.ikaria.dev/#project-hosting",
-          "name": "Hosting.ikaria.dev",
-          "url": "https://hosting.ikaria.dev",
-          "description": "Eigene Hosting-Plattform auf Basis von Linux-VMs, Docker-Containern und Cloudflare-Tunneln auf einem selbst aufgebauten Homeserver von Ilias Kapusta.",
+          "@id": "https://ilias.ikaria.dev/#project-chemical-intelligence",
+          "name": "Chemical Intelligence: Das School Battle",
+          "url": "https://ilias.ikaria.dev/projekte/chemical-intelligence",
+          "description": "Teilnahme mit dem Team des BG/BRG St. Pölten an der vierten Staffel der Chemie-TV-Sendung „Chemical Intelligence: Das School Battle“ auf PULS 4 und JOYN, Moderation Julia Winkler.",
           "author": {
             "@id": "https://ilias.ikaria.dev/#person"
           }
@@ -181,7 +193,7 @@
               "name": "Welche Projekte entwickelt Ilias Kapusta?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Zu seinen bekanntesten Projekten zählen die KI-gestützte Koch- und Rezeptplattform Cookary (cookary.ikaria.dev), die eigene Linux- und Docker-Hosting-Plattform Hosting.ikaria.dev sowie der YouTube-Kanal Ikaria Games (@ikariagames)."
+                "text": "Zu seinen bekanntesten Projekten zählen Ikaria OS – eine selbst gebaute Live-Startseite für sein Homelab –, sein Auftritt mit dem BG/BRG St. Pölten in der TV-Sendung „Chemical Intelligence: Das School Battle“ (PULS 4/JOYN) sowie der YouTube-Kanal Ikaria Games (@ikariagames)."
               }
             },
             {

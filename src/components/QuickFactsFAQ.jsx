@@ -19,7 +19,7 @@ const faqs = [
   {
     question: 'Welche Projekte entwickelt Ilias Kapusta?',
     answer:
-      'Zu seinen bekanntesten Projekten zählen die KI-gestützte Koch- und Rezeptplattform Cookary (cookary.ikaria.dev), die eigene Linux- und Docker-Hosting-Plattform Hosting.ikaria.dev sowie der YouTube-Kanal Ikaria Games (@ikariagames).'
+      'Zu seinen bekanntesten Projekten zählen Ikaria OS – eine selbst gebaute Live-Startseite für sein Homelab –, sein Auftritt mit dem BG/BRG St. Pölten in der TV-Sendung „Chemical Intelligence: Das School Battle“ (PULS 4/JOYN) sowie der YouTube-Kanal Ikaria Games (@ikariagames).'
   },
   {
     question: 'Woher kommt Ilias Kapusta und welche Ausbildung macht er?',
