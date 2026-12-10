@@ -14,6 +14,7 @@ const projects = [
     highlights: ['Eine Seite für Tag, Mail, Aufgaben und Dienste-Status', 'Hono-API + React/TypeScript, JSON-Speicher', 'Android-App mit Gerätekopplung per Code'],
     tags: ['React', 'TypeScript', 'Hono', 'Proxmox', 'Expo'],
     image: '/media/ikaria_os.png',
+    imageWebp: '/media/ikaria_os.webp',
     link: null,
     buttonText: null,
     detail: '/projekte/ikaria-os',
@@ -28,6 +29,7 @@ const projects = [
     highlights: ['Erste Folge gegen das BRG Kepler (Graz)', 'Moderation Julia Winkler, PULS 4 & JOYN', '50 Euro pro Punkt für ein Schulprojekt'],
     tags: ['TV', 'Chemie', 'PULS 4', 'MINT'],
     image: '/media/chemical.jpg',
+    imageWebp: '/media/chemical.webp',
     link: 'https://www.prosiebensat1puls4.com/n/261030-ci-schoolbattle-f1-puls4-joyn/',
     buttonText: 'Zur Sendung',
     detail: '/projekte/chemical-intelligence',
@@ -42,6 +44,7 @@ const projects = [
     highlights: ['930+ Abonnenten & 158.000+ Views', 'Videoschnitt mit DaVinci Resolve & OBS Studio', 'Thumbnail-Design & Reichweitenanalyse'],
     tags: ['YouTube', 'DaVinci Resolve', 'OBS Studio', 'Canva'],
     image: '/media/ikaria_games.png',
+    imageWebp: '/media/ikaria_games.webp',
     link: 'https://www.youtube.com/@ikariagames',
     buttonText: 'Kanal ansehen',
     alt: 'Ikaria Games – Logo des YouTube-Kanals'
@@ -55,6 +58,7 @@ const projects = [
     highlights: ['Bronzenes Leistungsabzeichen mit Auszeichnung', 'Regelmäßige Konzerte & Vereinsproben', 'Aktives Engagement in Niederösterreich'],
     tags: ['Blasmusik', 'Niederösterreich', 'Verein', 'Leistungsabzeichen'],
     image: '/media/tmk.png',
+    imageWebp: '/media/tmk.webp',
     link: 'https://tmk.kirchstetten.org/',
     buttonText: 'Website ansehen',
     imagePosition: 'center 15%',
@@ -87,13 +91,17 @@ export default function Projects() {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.7, delay: idx * 0.08, ease: [0.77, 0, 0.175, 1] }}
             >
-              <img
-                src={project.image}
-                alt={project.alt}
-                className="project-image"
-                loading="lazy"
-                style={project.imagePosition ? { objectPosition: project.imagePosition } : {}}
-              />
+              <picture>
+                <source type="image/webp" srcSet={project.imageWebp} />
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  className="project-image"
+                  loading="lazy"
+                  decoding="async"
+                  style={project.imagePosition ? { objectPosition: project.imagePosition } : {}}
+                />
+              </picture>
               <div className="project-category-badge">{project.category}</div>
             </motion.div>
 
@@ -174,12 +182,16 @@ export default function Projects() {
                 <X size={18} aria-hidden="true" />
               </button>
 
-              <img
-                src={selected.image}
-                alt={selected.alt}
-                className="project-modal-img"
-                style={selected.imagePosition ? { objectPosition: selected.imagePosition } : {}}
-              />
+              <picture>
+                <source type="image/webp" srcSet={selected.imageWebp} />
+                <img
+                  src={selected.image}
+                  alt={selected.alt}
+                  className="project-modal-img"
+                  decoding="async"
+                  style={selected.imagePosition ? { objectPosition: selected.imagePosition } : {}}
+                />
+              </picture>
 
               <div className="project-modal-body">
                 <span className="project-modal-cat">{selected.category}</span>
@@ -275,6 +287,14 @@ export default function Projects() {
           aspect-ratio: 16 / 10;
           overflow: hidden;
           background-color: #0c0c0c;
+        }
+
+        /* <picture> muss die Box fuellen, sonst kollabiert das Bild */
+        .project-image-container picture,
+        .project-modal-media picture {
+          display: block;
+          width: 100%;
+          height: 100%;
         }
 
         .project-image {
