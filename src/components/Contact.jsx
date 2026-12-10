@@ -8,10 +8,12 @@ export default function Contact() {
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
+    website: ''
   });
 
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -20,30 +22,41 @@ export default function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('submitting');
+    setErrorMsg('');
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/contact@ikaria.dev', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
         body: JSON.stringify({
-          Name: formData.name,
-          Email: formData.email,
-          Betreff: formData.subject || 'Kontaktanfrage Portfolio',
-          Nachricht: formData.message
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject || 'Kontaktanfrage Portfolio',
+          message: formData.message,
+          website: formData.website || ''
         })
       });
 
-      if (response.ok) {
+      let data = {};
+      try {
+        data = await response.json();
+      } catch {
+        data = {};
+      }
+
+      if (response.ok && data.ok) {
         setStatus('success');
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setFormData({ name: '', email: '', subject: '', message: '', website: '' });
       } else {
+        setErrorMsg(data.error || '');
         setStatus('error');
       }
     } catch (err) {
       console.error('Form submission error:', err);
+      setErrorMsg('');
       setStatus('error');
     }
   };
@@ -125,6 +138,10 @@ export default function Contact() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="contact-form">
+              <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+                <label htmlFor="website">Website</label>
+                <input type="text" id="website" name="website" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" />
+              </div>
               <div className="form-row two-cols">
                 <div className="form-group">
                   <label htmlFor="name">Name</label>
@@ -180,7 +197,7 @@ export default function Contact() {
 
               {status === 'error' && (
                 <p className="error-message">
-                  Es gab einen Fehler beim Senden. Bitte versuchen Sie es erneut oder schreiben Sie direkt an contact@ikaria.dev.
+                  {errorMsg || 'Es gab einen Fehler beim Senden. Bitte versuchen Sie es erneut oder schreiben Sie direkt an contact@ikaria.dev.'}
                 </p>
               )}
 
