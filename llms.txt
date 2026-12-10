@@ -6,7 +6,7 @@
 - **Name:** Ilias Kapusta (Alias: IkariaDev)
 - **Standort:** Niederösterreich, Österreich
 - **Rolle:** Schüler (NAWI-Oberstufe), Web- & App-Entwickler, Server-Administrator, Content Creator
-- **Website:** https://ilias.ikaria.dev/
+- **Website:** https://iliaskapusta.at/
 - **Kontakt:** contact@ikaria.dev
 - **GitHub:** https://github.com/IkariaDev
 - **YouTube:** https://www.youtube.com/@ikariagames

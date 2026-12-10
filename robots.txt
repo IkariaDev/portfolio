@@ -7,4 +7,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://ilias.ikaria.dev/sitemap.xml
+Sitemap: https://iliaskapusta.at/sitemap.xml
