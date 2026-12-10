@@ -52,7 +52,7 @@ export default function Intro() {
                 transition={{ duration: 0.7, delay: 0.15 }}
               >
                 <img
-                  src="/assets/avatar.png"
+                  src="/media/avatar.png"
                   alt="Ilias Kapusta – Entwickler und Creator aus Niederösterreich, Österreich"
                   className="avatar-img"
                   width="190"

@@ -12,7 +12,7 @@ const projects = [
       'Eigene Hosting-Plattform auf Basis von Linux-VMs und Docker-Containern, betrieben auf einem selbst aufgebauten Homeserver. Die Dienste sind über Cloudflare-Tunnel weltweit sicher erreichbar und dienen als verlässliche Basis für eigene Webprojekte.',
     highlights: ['Linux-VMs & Docker-Orchestrierung', 'Zero-Trust-Tunneling via Cloudflare', 'Eigenbetriebene Test- & Produktionsumgebung'],
     tags: ['Linux', 'Docker', 'Cloudflare Tunnel', 'Homeserver'],
-    image: '/assets/hosting.png',
+    image: '/media/hosting.png',
     link: 'https://hosting.ikaria.dev',
     buttonText: 'Hosting ansehen',
     alt: 'Hosting.ikaria.dev – Dashboard und Serverinfrastruktur der Hosting-Plattform von Ilias Kapusta'
@@ -25,7 +25,7 @@ const projects = [
       'Eigenständig aufgebauter YouTube-Kanal mit über 930 Abonnenten und mehr als 158.000 Gesamtaufrufen. Das Projekt umfasst Konzeption, Videoschnitt mit DaVinci Resolve und OBS Studio, Thumbnail-Gestaltung sowie Social-Media-Analysen.',
     highlights: ['930+ Abonnenten & 158.000+ Views', 'Videoschnitt mit DaVinci Resolve & OBS Studio', 'Thumbnail-Design & Reichweitenanalyse'],
     tags: ['YouTube', 'DaVinci Resolve', 'OBS Studio', 'Canva'],
-    image: '/assets/ikaria_games.png',
+    image: '/media/ikaria_games.png',
     link: 'https://www.youtube.com/@ikariagames',
     buttonText: 'Kanal ansehen',
     alt: 'Ikaria Games – YouTube-Kanal und Medienprojekte von Ilias Kapusta'
@@ -38,7 +38,7 @@ const projects = [
       'Umfassende Rezept- und Kochplattform mit KI-gestützten Rezeptvorschlägen, intelligenter Wochenplanung und automatischen Einkaufslisten. Entwickelt, um Rezepte aus sozialen Medien strukturiert zu organisieren und den Kochalltag spürbar zu erleichtern.',
     highlights: ['KI-gestützte Rezeptvorschläge', 'Intelligente Wochenplanung & Einkaufsliste', 'Modernes UI/UX mit React'],
     tags: ['React', 'KI-Integration', 'Web App', 'UI/UX Design'],
-    image: '/assets/cookary.png',
+    image: '/media/cookary.png',
     link: 'https://cookary.ikaria.dev',
     buttonText: 'Web-App ansehen',
     alt: 'Cookary – KI-unterstützte Rezept- und Meal-Planning-Plattform von Ilias Kapusta'
@@ -51,7 +51,7 @@ const projects = [
       'Aktives musikalisches Engagement bei der Trachtenmusikkapelle Kirchstetten in Niederösterreich nach bestandenem bronzenen Leistungsabzeichen mit Auszeichnung. Verbindet regionale Verbundenheit mit Teamgeist bei musikalischen Auftritten und Konzerten.',
     highlights: ['Bronzenes Leistungsabzeichen mit Auszeichnung', 'Regelmäßige Konzerte & Vereinsproben', 'Aktives Engagement in Niederösterreich'],
     tags: ['Blasmusik', 'Niederösterreich', 'Verein', 'Leistungsabzeichen'],
-    image: '/assets/tmk.png',
+    image: '/media/tmk.png',
     link: 'https://tmk.kirchstetten.org/',
     buttonText: 'Website ansehen',
     imagePosition: 'center 15%',
