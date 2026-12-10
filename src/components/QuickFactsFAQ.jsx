@@ -29,7 +29,7 @@ const faqs = [
   {
     question: 'Wie kann man Ilias Kapusta kontaktieren?',
     answer:
-      'Ilias Kapusta ist direkt über das Kontaktformular auf ilias.ikaria.dev, per E-Mail an contact@ikaria.dev sowie über GitHub (github.com/IkariaDev) erreichbar.'
+      'Ilias Kapusta ist direkt über das Kontaktformular auf iliaskapusta.at, per E-Mail an contact@ikaria.dev sowie über GitHub (github.com/IkariaDev) erreichbar.'
   }
 ];
 

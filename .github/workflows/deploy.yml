@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 env:
-  SITE_HOST: ilias.ikaria.dev
+  SITE_HOST: iliaskapusta.at
   INDEXNOW_KEY: 1fdb6c37ce1a46a58df8e3e5d3a23feb
 
 jobs:
