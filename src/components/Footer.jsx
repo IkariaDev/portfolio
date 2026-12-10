@@ -15,11 +15,11 @@ export default function Footer() {
           <div className="giant-footer-col">
             <h2 className="giant-footer-heading">Navigation</h2>
             <ul className="giant-footer-list">
-              <li><a href="#about">Über Ilias Kapusta</a></li>
-              <li><a href="#skills">Kompetenzen</a></li>
-              <li><a href="#projects">Portfolio &amp; Projekte</a></li>
-              <li><a href="#education">Ausbildung</a></li>
-              <li><a href="#faq">Steckbrief &amp; FAQ</a></li>
+              <li><a href="/#about">Über Ilias Kapusta</a></li>
+              <li><a href="/#skills">Kompetenzen</a></li>
+              <li><a href="/#projects">Portfolio &amp; Projekte</a></li>
+              <li><a href="/#education">Ausbildung</a></li>
+              <li><a href="/#faq">Steckbrief &amp; FAQ</a></li>
             </ul>
           </div>
 
@@ -27,14 +27,10 @@ export default function Footer() {
             <h2 className="giant-footer-heading">Projekte</h2>
             <ul className="giant-footer-list">
               <li>
-                <a href="https://hosting.ikaria.dev" target="_blank" rel="noopener noreferrer">
-                  Hosting.ikaria.dev <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
+                <a href="/projekte/ikaria-os">Ikaria OS</a>
               </li>
               <li>
-                <a href="https://cookary.ikaria.dev" target="_blank" rel="noopener noreferrer">
-                  Cookary <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
+                <a href="/projekte/chemical-intelligence">Chemical Intelligence</a>
               </li>
               <li>
                 <a href="https://www.youtube.com/@ikariagames" target="_blank" rel="noopener noreferrer">
@@ -46,6 +42,16 @@ export default function Footer() {
                   TMK Kirchstetten <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </li>
+            </ul>
+          </div>
+
+          <div className="giant-footer-col">
+            <h2 className="giant-footer-heading">Details &amp; Notizen</h2>
+            <ul className="giant-footer-list">
+              <li><a href="/projekte/ikaria-os">Ikaria OS im Detail</a></li>
+              <li><a href="/projekte/chemical-intelligence">Chemical Intelligence</a></li>
+              <li><a href="/blog/github-pages-ssr-prerendering">React auf GitHub Pages</a></li>
+              <li><a href="/blog/homeserver-proxmox-setup">Proxmox-Setup</a></li>
             </ul>
           </div>
 
@@ -63,7 +69,7 @@ export default function Footer() {
                   YouTube (@ikariagames) <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </li>
-              <li><a href="#contact">Kontaktformular</a></li>
+              <li><a href="/#contact">Kontaktformular</a></li>
             </ul>
           </div>
         </div>

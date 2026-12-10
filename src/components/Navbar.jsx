@@ -3,15 +3,15 @@ import { motion, useReducedMotion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 
 const navLinks = [
-  { id: 'about', label: 'Über mich', href: '#about' },
-  { id: 'skills', label: 'Kompetenzen', href: '#skills' },
-  { id: 'projects', label: 'Projekte', href: '#projects' },
-  { id: 'faq', label: 'Steckbrief & FAQ', href: '#faq' }
+  { id: 'about', label: 'Über mich', href: '/#about' },
+  { id: 'skills', label: 'Kompetenzen', href: '/#skills' },
+  { id: 'projects', label: 'Projekte', href: '/#projects' },
+  { id: 'faq', label: 'Steckbrief & FAQ', href: '/#faq' }
 ];
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeId, setActiveId] = useState('about');
+  const [activeId, setActiveId] = useState(null);
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -19,7 +19,10 @@ export default function Navbar() {
     const sections = navLinks
       .map((l) => document.getElementById(l.id))
       .filter(Boolean);
-    if (!sections.length) return;
+    if (!sections.length) {
+      setActiveId(null);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -40,7 +43,7 @@ export default function Navbar() {
   return (
     <header className="pill-nav-wrapper">
       <nav className="pill-nav" aria-label="Hauptnavigation">
-        <a href="#top" className="pill-logo" aria-label="Ilias Kapusta – Zum Seitenanfang">
+        <a href="/" className="pill-logo" aria-label="Ilias Kapusta – Zum Seitenanfang">
           <span className="pill-logo-text">Ilias Kapusta</span>
         </a>
 
@@ -65,7 +68,7 @@ export default function Navbar() {
         </ul>
 
         <div className="pill-actions">
-          <a href="#contact" className="pill-cta">
+          <a href="/#contact" className="pill-cta">
             Kontakt
           </a>
 

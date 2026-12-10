@@ -1,10 +1,56 @@
+# iliaskapusta.at — Such- und KI-Crawler ausdrücklich willkommen.
+# Explizite Gruppen (statt nur Wildcard), damit die Erlaubnis auch dann
+# bestehen bleibt, wenn später engere Regeln ergänzt werden.
+
+# Alle
 User-agent: *
 Allow: /
 
+# Google Search (inkl. AI Overviews / AI Mode)
 User-agent: Googlebot
 Allow: /
 
+User-agent: Googlebot-Image
+Allow: /
+
+# Google-Extended steuert nur KI-Training/Grounding in Gemini-Apps,
+# nicht die Sichtbarkeit in AI Overviews.
 User-agent: Google-Extended
+Allow: /
+
+# OpenAI: OAI-SearchBot = Zitate in der ChatGPT-Suche, GPTBot = Training
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Microsoft Bing / Copilot
+User-agent: Bingbot
+Allow: /
+
+# Common Crawl (Grundlage vieler Trainingskorpora)
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://iliaskapusta.at/sitemap.xml
