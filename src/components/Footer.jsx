@@ -33,11 +33,6 @@ export default function Footer() {
                 <a href="/projekte/chemical-intelligence">Chemical Intelligence</a>
               </li>
               <li>
-                <a href="https://www.youtube.com/@ikariagames" target="_blank" rel="noopener noreferrer">
-                  Ikaria Games <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              </li>
-              <li>
                 <a href="https://tmk.kirchstetten.org/" target="_blank" rel="noopener noreferrer">
                   TMK Kirchstetten <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
@@ -62,11 +57,6 @@ export default function Footer() {
               <li>
                 <a href="https://github.com/IkariaDev" target="_blank" rel="noopener noreferrer me">
                   GitHub (@IkariaDev) <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a href="https://www.youtube.com/@ikariagames" target="_blank" rel="noopener noreferrer">
-                  YouTube (@ikariagames) <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </li>
               <li><a href="/#contact">Kontaktformular</a></li>
