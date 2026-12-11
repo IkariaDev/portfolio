@@ -17,7 +17,6 @@
 ## Ausgewählte Projekte
 - **Ikaria OS** (https://iliaskapusta.at/projekte/ikaria-os): Selbst gebaute Live-Startseite für das Homelab – Tagesübersicht, Mails, To-dos, Notizen, Dienste-Status und KI-Seitenleiste in einem Dashboard (Hono, React, TypeScript, Android-App).
 - **Chemical Intelligence: Das School Battle** (https://iliaskapusta.at/projekte/chemical-intelligence): Teilnahme mit dem Team des BG/BRG St. Pölten an der vierten Staffel der Chemie-TV-Sendung auf PULS 4 und JOYN, Moderation Julia Winkler.
-- **Ikaria Games** (https://www.youtube.com/@ikariagames): Eigenständig aufgebauter YouTube-Kanal mit über 930 Abonnenten und über 158.000 Gesamtaufrufen (DaVinci Resolve, OBS Studio, Canva).
 - **TMK Kirchstetten** (https://tmk.kirchstetten.org/): Aktives musikalisches Engagement bei der Trachtenmusikkapelle Kirchstetten in Niederösterreich (bronzenes Leistungsabzeichen mit Auszeichnung).
 
 ## Kompetenzen & Sprachen

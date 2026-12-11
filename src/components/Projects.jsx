@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Maximize2, X } from 'lucide-react';
@@ -45,8 +45,9 @@ const projects = [
     tags: ['YouTube', 'DaVinci Resolve', 'OBS Studio', 'Canva'],
     image: '/media/ikaria_games.png',
     imageWebp: '/media/ikaria_games.webp',
-    link: 'https://www.youtube.com/@ikariagames',
-    buttonText: 'Kanal ansehen',
+    link: null,
+    buttonText: null,
+    clientOnly: true,
     alt: 'Ikaria Games – Logo des YouTube-Kanals'
   },
   {
@@ -69,13 +70,19 @@ const projects = [
 export default function Projects() {
   const [selected, setSelected] = useState(null);
   const reduce = useReducedMotion();
+  // Karte fuer den YouTube-Kanal erst nach der Hydration rendern: im
+  // vorgerenderten HTML steht sie damit nicht, einfache Scraper ohne JS
+  // sehen sie nicht (Googlebot rendert JS und sieht sie weiterhin).
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+  const visibleProjects = projects.filter((p) => !p.clientOnly || hydrated);
 
   return (
     <section className="projects-section" id="projects" aria-label="Portfolio und Projekte">
       <SectionHeader title="Portfolio & Projekte" />
 
       <div className="projects-grid">
-        {projects.map((project, idx) => (
+        {visibleProjects.map((project, idx) => (
           <motion.article
             key={project.id}
             className="project-card"
