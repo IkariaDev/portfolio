@@ -13,8 +13,8 @@ const projects = [
       'KI-gestützte Rezept- und Kochplattform: intelligente Wochenplanung, automatische Einkaufslisten und Preisvergleich für den Wocheneinkauf. Rezepte, Budget und Planer greifen ineinander, die Android-App ist per Code mit dem eigenen Backend gekoppelt.',
     highlights: ['Wochenplanung mit KI-Unterstützung', 'Einkaufslisten aus Rezepten, mit Preisen', 'Android-App + eigenes Backend (PocketBase)'],
     tags: ['React', 'KI', 'PocketBase', 'Android'],
-    image: '/media/cookary.png',
-    imageWebp: '/media/cookary.webp',
+    image: '/media/cookary-2.png',
+    imageWebp: '/media/cookary-2.webp',
     link: 'https://cookary.ikaria.dev',
     buttonText: 'Website ansehen',
     alt: 'Cookary – Logo der KI-Rezept- und Kochplattform'
