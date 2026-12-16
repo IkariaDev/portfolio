@@ -15,6 +15,7 @@
 - **2021 – 2025:** BG/BRG St. Pölten (Josefstraße), NAWI-Zweig Unterstufe mit MINT-Schwerpunkt (Abschluss mit ausgezeichnetem Erfolg, volle Punktzahl bei der Mathematik-IKM-Testung)
 
 ## Ausgewählte Projekte
+- **Cookary** (https://cookary.ikaria.dev): KI-gestützte Rezept- und Kochplattform mit intelligenter Wochenplanung, automatischen Einkaufslisten und Preisvergleich für den Wocheneinkauf (React, PocketBase, Android).
 - **Ikaria OS** (https://iliaskapusta.at/projekte/ikaria-os): Selbst gebaute Live-Startseite für das Homelab – Tagesübersicht, Mails, To-dos, Notizen, Dienste-Status und KI-Seitenleiste in einem Dashboard (Hono, React, TypeScript, Android-App).
 - **Chemical Intelligence: Das School Battle** (https://iliaskapusta.at/projekte/chemical-intelligence): Teilnahme mit dem Team des BG/BRG St. Pölten an der vierten Staffel der Chemie-TV-Sendung auf PULS 4 und JOYN, Moderation Julia Winkler.
 - **TMK Kirchstetten** (https://tmk.kirchstetten.org/): Aktives musikalisches Engagement bei der Trachtenmusikkapelle Kirchstetten in Niederösterreich (bronzenes Leistungsabzeichen mit Auszeichnung).

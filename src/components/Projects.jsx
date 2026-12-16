@@ -6,6 +6,20 @@ import SectionHeader from './SectionHeader';
 
 const projects = [
   {
+    id: 'cookary',
+    category: 'KI & Web-App',
+    title: 'Cookary',
+    description:
+      'KI-gestützte Rezept- und Kochplattform: intelligente Wochenplanung, automatische Einkaufslisten und Preisvergleich für den Wocheneinkauf. Rezepte, Budget und Planer greifen ineinander, die Android-App ist per Code mit dem eigenen Backend gekoppelt.',
+    highlights: ['Wochenplanung mit KI-Unterstützung', 'Einkaufslisten aus Rezepten, mit Preisen', 'Android-App + eigenes Backend (PocketBase)'],
+    tags: ['React', 'KI', 'PocketBase', 'Android'],
+    image: '/media/cookary.png',
+    imageWebp: '/media/cookary.webp',
+    link: 'https://cookary.ikaria.dev',
+    buttonText: 'Website ansehen',
+    alt: 'Cookary – Logo der KI-Rezept- und Kochplattform'
+  },
+  {
     id: 'ikaria_os',
     category: 'Eigenentwicklung & Homelab',
     title: 'Ikaria OS',
@@ -93,10 +107,10 @@ export default function Projects() {
           >
             <motion.div
               className="project-image-container"
-              initial={reduce ? false : { clipPath: 'inset(0 0 100% 0)' }}
-              whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
+              initial={reduce ? false : { opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.7, delay: idx * 0.08, ease: [0.77, 0, 0.175, 1] }}
+              transition={{ duration: 0.5, delay: idx * 0.06, ease: 'easeOut' }}
             >
               <picture>
                 <source type="image/webp" srcSet={project.imageWebp} />
